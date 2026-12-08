@@ -1,0 +1,45 @@
+# Reminder email setup
+
+The reminder workflow is implemented; scheduled student delivery is **not activated**. An administrator self-test has reached the configured inbox. Local demo students and browser-only hours never supply recipients to the mail worker.
+
+## 1. Create the accounts
+
+Start at https://supabase.com/dashboard/sign-up. Create an organization and project for Capstone Tracker. Use an institution-owned account where possible and save the database password in your password manager. Never put passwords or API keys in chat or source control. Connect Supabase in ChatGPT after signup so project setup can continue with the available authorized tools.
+
+Next create Resend and Vercel accounts. Connect Vercel when ready. Resend requires a verified sending domain for normal sending. Only use a northwestu.edu sender if the university authorizes it and can configure its DNS; student recipient addresses do not grant sending-domain ownership. An owned project domain can be used instead.
+
+## 2. Prepare Supabase
+
+Apply `supabase/schema.sql`, then migrations 002 through 006 in order (check existing migration history first). Migration 004 adds the durable email outbox, scheduling eligibility checks and protected run history. The connected project has applied migrations through 006; follow migration history when setting up another environment.
+
+Configure authentication URLs for the deployed website and email verification. Create and verify your administrator account, then grant its UUID in `public.supervisors` through a trusted database owner. Users cannot select administrator privileges during registration. Configure server secrets in hosting settings, using `.env.example` as the checklist. Keep service-role and Resend keys server-only.
+
+## 3. Preview and self-test
+
+The local supervisor demo's Reminders screen links to `/email-preview`. Previewing sends nothing. Live administrator settings are at `/admin/reminders`.
+
+Set `EMAIL_DELIVERY_MODE=test`, configure Supabase authentication, Resend API key, verified `EMAIL_FROM`, and deployed HTTPS `APP_URL`. Set both live-auth flags as documented in `.env.example`. Apply migration 004 before testing. Use **Send test to my inbox** in the protected administrator page. Its recipient is always the signed-in verified administrator; the request cannot supply another address. Sample hours in that test are explicitly labeled fictional. Check the actual inbox and provider dashboard. Provider acceptance alone does not prove delivery.
+
+## 4. Connect live hours before student delivery
+
+The `/account` dashboards now read and write live Supabase records after migration 006. The design demo remains browser-local at `/`. Keep `LIVE_HOURS_WORKSPACE_READY=false` until the real-account acceptance flow has confirmed creating, correcting and reading hours, semester enrollment, and administrator review on the connected project. A successful self-test does not clear this requirement.
+
+After this integration is tested with authorized accounts, configure real semester dates, enrollments, expected weekdays, holidays and Pacific reminder time in `/admin/reminders`. Verify the expected missing-submission list with the administrator before enabling the schedule. Set `LIVE_HOURS_WORKSPACE_READY=true` and `EMAIL_DELIVERY_MODE=live` only then.
+
+## 5. Schedule the worker
+
+Generate a separate random `CRON_SECRET` and store it in Vercel server environment settings. Use the same value in Supabase Vault, alongside the deployed application URL. Follow `supabase/schedule-reminders.sql` to enable pg_cron/pg_net and schedule the protected worker every five minutes. Do not substitute the Supabase service-role key for the cron secret. Do not also enable a second hosting cron schedule. Keep Vault/pg_net access limited to trusted database administrators.
+
+The worker sends after the configured Pacific cutoff only on expected days, excluding holidays, semester boundaries, completed students and students who have logged that day. It checks current database eligibility again immediately before contacting the provider. Attempts are bounded per run and paced; larger cohorts may take multiple runs.
+
+## Delivery records and stopping
+
+Administrator status shows recent runs and attempts. `sent` means accepted by Resend, not confirmed inbox delivery. Provider retries use the same immutable payload and idempotency key. Database leases prevent overlapping workers claiming the same message. Ambiguous attempts older than 23 hours move to `needs_review` instead of blindly retrying beyond the provider's 24-hour deduplication window. Resolve these by checking the provider's records. There is a small unavoidable interval between eligibility checking and provider acceptance if a student submits at that instant.
+
+To stop student delivery immediately, change `EMAIL_DELIVERY_MODE=off` and redeploy, or disable the semester's reminders. Unschedule the database cron job when retiring the service. Supervisor summaries use `SUPERVISOR_EMAIL` configured by the trusted deployment owner; daily/weekly summaries are cutoff snapshots, contain aggregate counts/hours and exclude student identities. Immediate reports are not implemented by this scheduled worker. Check both protected application run history and pg_net HTTP responses; a cron job firing does not itself prove email delivery.
+
+## References
+
+- Supabase scheduled HTTP functions: https://supabase.com/docs/guides/functions/schedule-functions
+- Resend sending domains: https://resend.com/docs/dashboard/domains/introduction
+- Resend idempotency window: https://resend.com/docs/dashboard/emails/idempotency-keys

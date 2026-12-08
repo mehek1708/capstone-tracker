@@ -1,0 +1,55 @@
+/* Four collectible glass flowers, mapped to the user's milestone reference. */
+.achievement-garden .garden-grid{gap:18px;margin-top:25px}
+.garden-achievement{padding:0 0 18px;overflow:hidden;text-align:left;border-radius:18px}
+.garden-achievement .achievement-art{max-width:none;width:100%;height:210px;margin:0 0 17px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 50% 45%,#E4D9F850,transparent 75%)}
+.achievement-flower{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 10px #8D76AD20)}
+.achievement-art .achievement-flower{padding:13px 16px;position:relative;z-index:1}
+.garden-achievement .achievement-hours{display:block;font-family:Manrope,sans-serif;font-size:18px;font-weight:650;letter-spacing:-.5px;color:var(--text);padding:0 17px;text-transform:none}
+.garden-achievement h3{font:400 13px 'DM Sans',sans-serif;color:var(--secondary);margin:7px 17px 10px;letter-spacing:0}
+.garden-achievement .achievement-status{display:inline-block;font-size:10px;margin:0 17px;border-radius:20px;background:#FFFFFF80;padding:5px 9px;color:var(--secondary)}
+.garden-achievement.unlocked .achievement-status{background:#DEEEE3;color:#376C50}
+.garden-achievement .achievement-seal{z-index:2;right:12px;bottom:12px;width:25px;height:25px;box-shadow:0 2px 8px #2736530C}
+.garden-achievement.gem-beginning{--glow:209 166 226;background:linear-gradient(150deg,#F5ECF8,#F8F7FC);border-color:#E8DBEF}
+.garden-achievement.gem-growing{--glow:135 168 237;background:linear-gradient(150deg,#ECF1FE,#F3F0FA);border-color:#DBE2F4}
+.garden-achievement.gem-blossoming{--glow:169 193 216;background:linear-gradient(150deg,#ECF1F6,#F5F3FA);border-color:#DDE4EE}
+.garden-achievement.gem-full-bloom{--glow:219 162 219;background:linear-gradient(150deg,#F5E9F4,#F2EDF9);border-color:#EBD8ED}
+.gem-growing .achievement-art{background:radial-gradient(ellipse at 50% 45%,#B8CEF455,transparent 75%)}
+.gem-blossoming .achievement-art{background:radial-gradient(ellipse at 50% 45%,#CFDBE95A,transparent 75%)}
+.gem-full-bloom .achievement-art{background:radial-gradient(ellipse at 50% 45%,#EBC7EC50,transparent 75%)}
+.locked .achievement-flower{opacity:.78;filter:saturate(.85) drop-shadow(0 8px 10px #8D76AD15)}
+.premium-ring-label>.achievement-flower.ring-lily{width:67px;height:62px;padding:0;margin:-8px auto -2px}
+.celebration-card>.achievement-flower{height:155px;width:165px;margin:0 auto 12px;padding:8px}
+:root[data-theme="dark"] .garden-achievement.gem-beginning{background:linear-gradient(150deg,#382E46,#282C41);border-color:#51415E}
+:root[data-theme="dark"] .garden-achievement.gem-growing{background:linear-gradient(150deg,#24334F,#2C2D47);border-color:#3B4D72}
+:root[data-theme="dark"] .garden-achievement.gem-blossoming{background:linear-gradient(150deg,#2D3948,#2C3045);border-color:#47576B}
+:root[data-theme="dark"] .garden-achievement.gem-full-bloom{background:linear-gradient(150deg,#3B2D45,#302D48);border-color:#593E5F}
+:root[data-theme="dark"] .garden-achievement .achievement-art{background:radial-gradient(ellipse at 50% 45%,#B8A9F011,transparent 75%);border-color:#FFFFFF0D}
+:root[data-theme="dark"] .gem-growing .achievement-art{background:radial-gradient(ellipse at 50% 45%,#617CEE20,transparent 75%)}
+:root[data-theme="dark"] .gem-blossoming .achievement-art{background:radial-gradient(ellipse at 50% 45%,#BCD6F01A,transparent 75%)}
+:root[data-theme="dark"] .gem-full-bloom .achievement-art{background:radial-gradient(ellipse at 50% 45%,#D8A5DE1A,transparent 75%)}
+:root[data-theme="dark"] .garden-achievement .achievement-status{background:#FFFFFF08;color:#B5C1D1}
+:root[data-theme="dark"] .garden-achievement.unlocked .achievement-status{background:#29463C;color:#8DD8B5}
+:root[data-theme="dark"] .achievement-flower{filter:drop-shadow(0 5px 12px #B8A9F018)}
+:root[data-theme="dark"] .locked .achievement-flower{opacity:.8;filter:saturate(.85) drop-shadow(0 5px 12px #B8A9F010)}
+@media(min-width:1600px){.garden-achievement .achievement-art{height:245px}.garden-achievement .achievement-hours{font-size:20px}.garden-achievement h3{font-size:14px}}
+@media(max-width:1100px){.garden-achievement .achievement-art{height:175px}.garden-achievement .achievement-hours{font-size:16px;padding:0 13px}.garden-achievement h3{margin-left:13px;margin-right:13px;font-size:12px}.garden-achievement .achievement-status{margin-left:13px;margin-right:13px;font-size:9px}.achievement-art .achievement-flower{padding:12px}}
+@media(max-width:800px){.achievement-garden .garden-grid{gap:15px}.garden-achievement .achievement-art{height:215px}}
+@media(max-width:520px){.achievement-garden .garden-grid{gap:12px}.garden-achievement .achievement-art{height:185px}.garden-achievement .achievement-hours{font-size:16px}.garden-achievement h3{font-size:12px}.achievement-art .achievement-flower{padding:11px}.garden-achievement .achievement-seal{width:23px;height:23px;right:9px;bottom:9px}}
+@media(max-width:380px){.achievement-garden .garden-grid{gap:10px}.garden-achievement .achievement-art{height:155px}.garden-achievement .achievement-hours{font-size:14px;padding:0 10px}.garden-achievement h3{margin-left:10px;font-size:11px}.garden-achievement .achievement-status{margin-left:10px;margin-right:8px;font-size:8px}.achievement-art .achievement-flower{padding:9px}}
+/* One flower, four stages: consistent framing, material, tint and glow. */
+.garden-achievement.gem-beginning,.garden-achievement.gem-growing,
+.garden-achievement.gem-blossoming,.garden-achievement.gem-full-bloom{
+  --glow:196 167 225;
+  background:linear-gradient(150deg,#F3ECFA,#F8F5FC);
+  border-color:#E4D9EF;
+}
+.garden-achievement .achievement-art{background:radial-gradient(ellipse at 50% 45%,#E4D5F345,transparent 75%)}
+.garden-achievement.gem-full-bloom{--glow:208 164 221}
+:root[data-theme="dark"] .garden-achievement.gem-beginning,
+:root[data-theme="dark"] .garden-achievement.gem-growing,
+:root[data-theme="dark"] .garden-achievement.gem-blossoming,
+:root[data-theme="dark"] .garden-achievement.gem-full-bloom{
+  background:linear-gradient(150deg,#342D46,#2B2D43);
+  border-color:#4D405D;
+}
+:root[data-theme="dark"] .garden-achievement .achievement-art{background:radial-gradient(ellipse at 50% 45%,#C4A7E918,transparent 75%)}

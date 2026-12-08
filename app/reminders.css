@@ -1,0 +1,21 @@
+.reminder-admin{max-width:920px;margin:20px auto 50px;padding:35px}
+.reminder-admin h1{font:650 31px Manrope,sans-serif;letter-spacing:-1px;margin-bottom:10px}
+.reminder-admin h2{font:600 19px Manrope,sans-serif;margin-top:35px}
+.reminder-admin>p{color:var(--secondary);font-size:14px;line-height:1.8}
+.reminder-status{display:flex;align-items:flex-start;gap:13px;background:var(--tint-lavender);border:1px solid var(--tint-lavender-border);border-radius:14px;padding:19px;margin:25px 0}
+.reminder-status>svg{flex-shrink:0;color:var(--accent);margin-top:3px}
+.reminder-status strong{font-size:14px;line-height:1.7}
+.reminder-status p{font-size:12px;line-height:1.8;color:var(--secondary);margin:6px 0 0}
+.reminder-actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.reminder-actions .secondary{display:inline-flex;align-items:center;gap:7px}
+.reminder-small{font-size:12px!important;line-height:1.8;color:var(--secondary)}
+.reminder-checklist{list-style:none;padding:0;margin:25px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.reminder-checklist li{display:flex;align-items:center;gap:8px;font-size:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.reminder-checklist li>span{display:grid;place-items:center;color:var(--success);width:18px}
+.reminder-checklist small{margin-left:auto;color:var(--secondary);font-size:10px}
+.setup-pending{color:var(--secondary)}
+.email-preview-page{min-height:100vh;background:var(--cloud);padding:35px 20px;text-align:center}
+.email-preview-page h1{font:600 25px Manrope,sans-serif;color:var(--text)}
+.email-preview-page p,.email-preview-page a{font-size:13px;color:var(--secondary)}
+.email-preview-page iframe{display:block;width:100%;max-width:650px;height:760px;border:1px solid var(--border);border-radius:18px;margin:25px auto;background:#F7F8FC}
+@media(max-width:650px){.reminder-admin{padding:25px 20px}.reminder-admin h1{font-size:27px}.reminder-checklist{grid-template-columns:1fr}.reminder-admin form{grid-template-columns:1fr}.reminder-admin form>label{grid-column:1/-1}.reminder-actions{align-items:flex-start;flex-direction:column}.email-preview-page{padding:25px 10px}.email-preview-page iframe{height:800px}}

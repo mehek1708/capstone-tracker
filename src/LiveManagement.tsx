@@ -1,0 +1,28 @@
+'use client';
+import {useState} from 'react';
+import type {LiveSnapshot} from './workspace-types';
+import SemesterRegistrationLink from './SemesterRegistrationLink';
+import {workspaceRequest} from './workspace-client';
+export default function LiveManagement({snapshot,refresh,selectSemester}:{snapshot:LiveSnapshot;refresh:()=>Promise<void>;selectSemester:(id:string)=>Promise<void>}){
+ const[creating,setCreating]=useState(!snapshot.semester),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
+ async function action(task:()=>Promise<void>){setBusy(true);setMessage('');setError('');try{await task()}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ return <section className="card settings live-management"><div className="section-heading"><div><h2>Semester management</h2><p>Create a semester and share its registration link. Verified university students join automatically. Historical records stay with their original semester.</p></div></div>
+ <div className="reminder-actions">{snapshot.semester&&<button className="secondary" disabled={busy} onClick={()=>setCreating(!creating)}>{creating?'Cancel new semester':'Create a new semester'}</button>}</div>
+ <h2>{creating?'Create a new semester':'Edit selected semester'}</h2>{creating&&<p>The new semester’s registration link will appear after you save. Existing semester links are hidden while creating a new semester.</p>}
+ <form key={creating?'new':snapshot.semester?.id||'empty'} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);action(async()=>{const result=await workspaceRequest('/api/workspace',{action:'semester',...(!creating&&snapshot.semester?{id:snapshot.semester.id}:{}),name:f.get('name'),starts:f.get('starts'),ends:f.get('ends'),course_code:f.get('course_code'),course_name:f.get('course_name')});await selectSemester(result.semesterId);setCreating(false);setMessage('Semester saved to the database.')})}}>
+ <label className="full">Semester name<input name="name" required maxLength={120} defaultValue={creating?(!snapshot.semester?'Spring 2027':''):snapshot.semester?.name} placeholder="e.g. Fall 2026"/></label>
+ <label>Course number<input name="course_code" required maxLength={200} defaultValue={creating?(!snapshot.semester?'EDUC 4291':''):snapshot.semester?.course_code||''} placeholder="e.g. EDUC 4291" readOnly={!creating&&snapshot.entries.length>0}/></label>
+ <label>Course name<input name="course_name" required maxLength={200} defaultValue={creating?(!snapshot.semester?'Education Studies Capstone':''):snapshot.semester?.course_name||''} placeholder="Enter the course name" readOnly={!creating&&snapshot.entries.length>0}/></label>
+ <p className="full">Enter the course for this semester. Once experiences are saved, its course details stay locked to preserve historical records.</p>
+ <label>Starts<input name="starts" type="date" required defaultValue={creating?(!snapshot.semester?'2027-01-11':''):snapshot.semester?.starts}/></label><label>Ends<input name="ends" type="date" required defaultValue={creating?(!snapshot.semester?'2027-05-06':''):snapshot.semester?.ends}/></label>
+ <p className="full">Each student’s goal is 100 hours. Changing dates cannot exclude existing submissions.</p><button className="primary" disabled={busy}>{busy?'Saving…':creating?'Create semester':'Save semester'}</button></form>
+ {!creating&&snapshot.semester&&<SemesterRegistrationLink semester={snapshot.semester} registrationOpen={snapshot.registrationOpen}/>}
+ <h2>Student registration</h2><p>Registration is currently <strong>{snapshot.registrationOpen?'open':'closed'}</strong>. New students must use @northwestu.edu and verify their email. Students join the linked semester automatically after verifying their email.</p><button className="secondary" disabled={busy} onClick={()=>action(async()=>{await workspaceRequest('/api/workspace',{action:'registration',enabled:!snapshot.registrationOpen});await refresh();setMessage('Registration preference saved.')})}>{snapshot.registrationOpen?'Close student registration':'Open student registration'}</button>
+ {error&&<p className="error" role="alert">{error}</p>}{message&&<p className="configuration-note" role="status">{message}</p>}
+ </section>
+}
+export function LiveProfile({snapshot,refresh}:{snapshot:LiveSnapshot;refresh:()=>Promise<void>}){
+ const[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');const p=snapshot.profile;
+ return <section className="card settings"><h2>Your profile</h2><p>Your name can be updated here. Contact your administrator to correct enrollment or university details.</p><form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);setBusy(true);setError('');setMessage('');try{await workspaceRequest('/api/workspace',{action:'profile',first_name:f.get('first'),last_name:f.get('last')});await refresh();setMessage('Your profile has been saved.')}catch(e){setError((e as Error).message)}finally{setBusy(false)}}}><label>First name<input name="first" required maxLength={200} defaultValue={p.first_name}/></label><label>Last name<input name="last" required maxLength={200} defaultValue={p.last_name}/></label><label>University email<input value={p.email} readOnly/></label><label>Student ID<input value={p.student_id} readOnly/></label><label>Course number<input value={p.course} readOnly/></label><label>Course name<input value={p.course_name} readOnly/></label><button className="primary" disabled={busy}>{busy?'Saving…':'Save profile'}</button>{error&&<p className="error full" role="alert">{error}</p>}{message&&<p className="configuration-note full" role="status">{message}</p>}</form></section>
+}
+

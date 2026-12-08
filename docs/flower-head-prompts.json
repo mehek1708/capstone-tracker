@@ -1,0 +1,22 @@
+[
+  {
+    "asset": "public/achievements/head-beginning.png",
+    "mode": "built-in image_gen; transparent_background=true",
+    "prompt": "Use case: precise-object-edit. Edit target: the attached beginning stage of the lavender glass flower lifecycle. Remove the ENTIRE stem and ALL leaves. Keep ONLY the UPPER FLOWER HEAD (the bud/petals and any stamens), ending naturally at the base of the petals. Preserve the existing flower head EXACTLY: same silhouette, petal opening stage, pale lavender-pink iridescent glass, gold petal edges, lighting, reflections, camera angle and details. Do not redesign, reopen, recolor or change its species. No stalk, no leaves, no stem stub, no vase, no ground shadow. Reframe just the isolated flower head centered on a SQUARE canvas, with about 12 percent transparent padding on every side (fit the head inside the central 76% square without clipping). Genuine alpha transparency, no white or checkerboard background. This is one of four MATCHING growth stages of the same flower; maintain its established identity."
+  },
+  {
+    "asset": "public/achievements/head-growing.png",
+    "mode": "built-in image_gen; transparent_background=true",
+    "prompt": "Use case: precise-object-edit. Edit target: the attached growing stage of the lavender glass flower lifecycle. Remove the ENTIRE stem and ALL leaves. Keep ONLY the UPPER FLOWER HEAD (the bud/petals and any stamens), ending naturally at the base of the petals. Preserve the existing flower head EXACTLY: same silhouette, petal opening stage, pale lavender-pink iridescent glass, gold petal edges, lighting, reflections, camera angle and details. Do not redesign, reopen, recolor or change its species. No stalk, no leaves, no stem stub, no vase, no ground shadow. Reframe just the isolated flower head centered on a SQUARE canvas, with about 12 percent transparent padding on every side (fit the head inside the central 76% square without clipping). Genuine alpha transparency, no white or checkerboard background. This is one of four MATCHING growth stages of the same flower; maintain its established identity."
+  },
+  {
+    "asset": "public/achievements/head-blossoming.png",
+    "mode": "built-in image_gen; transparent_background=true",
+    "prompt": "Use case: precise-object-edit. Edit target: the attached blossoming stage of the lavender glass flower lifecycle. Remove the ENTIRE stem and ALL leaves. Keep ONLY the UPPER FLOWER HEAD (the bud/petals and any stamens), ending naturally at the base of the petals. Preserve the existing flower head EXACTLY: same silhouette, petal opening stage, pale lavender-pink iridescent glass, gold petal edges, lighting, reflections, camera angle and details. Do not redesign, reopen, recolor or change its species. No stalk, no leaves, no stem stub, no vase, no ground shadow. Reframe just the isolated flower head centered on a SQUARE canvas, with about 12 percent transparent padding on every side (fit the head inside the central 76% square without clipping). Genuine alpha transparency, no white or checkerboard background. This is one of four MATCHING growth stages of the same flower; maintain its established identity."
+  },
+  {
+    "asset": "public/achievements/head-full-bloom.png",
+    "mode": "built-in image_gen; transparent_background=true",
+    "prompt": "Use case: precise-object-edit. Edit target: the attached full-bloom stage of the lavender glass flower lifecycle. Remove the ENTIRE stem and ALL leaves. Keep ONLY the UPPER FLOWER HEAD (the bud/petals and any stamens), ending naturally at the base of the petals. Preserve the existing flower head EXACTLY: same silhouette, petal opening stage, pale lavender-pink iridescent glass, gold petal edges, lighting, reflections, camera angle and details. Do not redesign, reopen, recolor or change its species. No stalk, no leaves, no stem stub, no vase, no ground shadow. Reframe just the isolated flower head centered on a SQUARE canvas, with about 12 percent transparent padding on every side (fit the head inside the central 76% square without clipping). Genuine alpha transparency, no white or checkerboard background. This is one of four MATCHING growth stages of the same flower; maintain its established identity."
+  }
+]

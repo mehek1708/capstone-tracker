@@ -1,0 +1,170 @@
+/* Final polish: preserve existing structure, palette and achievement artwork. */
+:root{--champagne:#DFC297;--secondary:#5E6B80;--banner-shadow:0 4px 16px #27365305}
+:root[data-theme="dark"]{--secondary:#A9B6C9;--muted:#A9B6C9;--banner-shadow:0 4px 18px #070C161A}
+/* One existing flower; the action stays in the text column, never over the art. */
+html:root .welcome-banner,html:root .welcome-banner:hover{
+  display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:20px;
+  min-height:0;padding:23px 30px;margin-top:24px;box-shadow:var(--banner-shadow);
+}
+.welcome-banner .welcome-copy{max-width:none;min-width:0}
+.welcome-banner h1{font-size:clamp(24px,2.1vw,32px);line-height:1.35;margin:9px 0 7px;max-width:none}
+.welcome-banner p{font-size:13px;line-height:1.8;max-width:570px;margin:0 0 8px}
+.welcome-banner .banner-note{font-size:11px;line-height:1.7}
+.welcome-banner .header-action{display:block;margin:13px 0 0;align-self:auto}
+.welcome-banner .header-action .primary{padding:11px 17px;font-size:12px;min-height:40px}
+.welcome-banner .banner-botanical{
+  position:relative;inset:auto;bottom:auto;right:auto;width:190px;height:180px;
+  opacity:1;pointer-events:none;display:grid;place-items:center;justify-self:center;isolation:isolate;
+}
+.welcome-banner .banner-botanical .botanical-halo{
+  position:absolute;inset:8%;width:auto;height:auto;border:0;border-radius:50%;
+  background:radial-gradient(ellipse,#DFC29725,#DCD5F733 42%,transparent 72%);filter:blur(12px);box-shadow:none;
+}
+.welcome-banner .banner-achievement-flower{position:relative;width:100%;height:100%;padding:0;object-fit:contain;z-index:1;filter:drop-shadow(0 4px 9px #BDA6D520)}
+:root[data-theme="dark"] .welcome-banner .botanical-halo{background:radial-gradient(ellipse,#DFC29714,#D8B4FE16 42%,transparent 72%)}
+:root[data-theme="dark"] .welcome-banner .banner-achievement-flower{filter:drop-shadow(0 3px 12px #D8B4FE18)}
+/* The flower has its own generous area; all progress copy is in normal flow below. */
+.premium-grid .premium-ring{width:224px;height:224px;max-width:100%;aspect-ratio:1;margin:12px auto 2px}
+.premium-ring .premium-ring-label{inset:22px;display:grid;place-items:center;isolation:isolate}
+.premium-ring .premium-ring-label>.achievement-flower.ring-lily{
+  position:relative;width:100%;height:100%;max-width:none;padding:0;margin:0;object-fit:contain;z-index:1;
+  filter:drop-shadow(0 3px 8px #C5ACDE26);
+}
+.ring-flower-glow{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(ellipse,#DFC29729,#DCD5F72C 45%,transparent 74%);filter:blur(9px);z-index:0;pointer-events:none}
+.semester-progress-caption{display:flex;align-items:center;justify-content:center;gap:10px;margin:5px 0 17px;width:100%}
+.semester-progress-caption>strong{font:750 29px Manrope,sans-serif;letter-spacing:-1.1px;color:var(--text);line-height:1.3;white-space:nowrap}
+.semester-progress-caption>strong>span{font-size:17px;font-weight:500;margin-left:2px;color:var(--accent)}
+.semester-progress-caption>span{font-size:11px;line-height:1.7;color:var(--secondary)}
+.semester-progress-caption small{display:block;font-size:10px;color:var(--secondary)}
+.progress-card .next-milestone{width:100%;border-color:var(--border)}
+.progress-card .next-milestone strong{font-size:13px;line-height:1.6}
+.progress-card .next-milestone>small{font-size:11px;line-height:1.7}
+.progress-card .next-milestone>div:first-child>span{font-size:9px}
+:root[data-theme="dark"] .ring-flower-glow{background:radial-gradient(ellipse,#DFC29712,#B8A9F018 45%,transparent 74%)}
+/* A sidebar can scroll on short windows; its motivational card never collapses. */
+.sidebar{height:100dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#DCD5F7 transparent;overscroll-behavior:contain}
+.sidebar>.brand,.sidebar>.school,.sidebar>.nav-label,.sidebar>nav,.sidebar>.sidebar-note,.sidebar>.sidebar-bottom{flex-shrink:0}
+.sidebar .school{margin-bottom:28px}
+.sidebar-note{flex:0 0 auto;min-height:176px;height:auto;overflow:visible;margin-top:25px;padding:20px 18px}
+.sidebar-note h3{font-size:17px;line-height:1.5;margin:9px 0 10px}
+.sidebar-note p{font-size:12px;line-height:1.8;margin:0;overflow-wrap:break-word}
+.sidebar-note .tiny-stars{right:16px;top:18px;font-size:24px}
+.sidebar-bottom{padding-top:22px;padding-bottom:5px}
+:root[data-theme="dark"] .sidebar{scrollbar-color:#4D4567 transparent}
+/* Preserve readable secondary copy on every tinted surface. */
+.sidebar-note p,.page-header p,.section-heading p,.card-kicker,.eyebrow,.semester-tag,
+.subtle,.calendar-footnote,.garden-note,.garden-progress-scale,.person small,.student-identity small,
+.page-footer,.chart-note,.chart-note>span:last-child,.bar-col>span,.y-axis,.bar-value{color:var(--secondary)}
+.calendar-grid .day-name{color:var(--secondary);font-size:11px}
+.chart-note{font-size:11px;line-height:1.7}
+.chart-note>span:last-child{font-size:10px}
+:root[data-theme="dark"] .stat-label,:root[data-theme="dark"] .stat-caption,:root[data-theme="dark"] .stat-tile strong small{color:#B9C4D5}
+/* Shape and text supplement color: checks for logged, an outline for today, ! for missing. */
+.calendar-grid button{min-width:0;min-height:32px;color:var(--secondary);border:1px solid transparent}
+.calendar-grid .logged-day{background:#EAE3F7;color:#66517D}
+.calendar-grid .calendar-check{bottom:2px;left:calc(50% - 4.5px);stroke-width:2.6;color:currentColor}
+.calendar-grid .missing-day{background:#FAF1E2;color:#79551F}
+.calendar-grid .missing-mark{font-size:8px;font-weight:700;line-height:1;bottom:2px;left:auto;right:4px;width:auto}
+.calendar-grid .today{background:#EDF3FC;border:1.5px solid #6D8FBE;color:#345681;box-shadow:0 0 0 2px #B8CEF426}
+.calendar-grid .today.logged-day{background:#EAE3F7;color:#66517D;border-color:#6D8FBE}
+.calendar-grid .today.missing-day{background:#FAF1E2;color:#79551F;border-color:#6D8FBE}
+.calendar-key{font-size:10px;gap:15px}
+.calendar-key>span{display:inline-flex;align-items:center;gap:5px;color:var(--secondary)}
+.calendar-key .legend-logged{color:#79628F;stroke-width:2.5}
+.calendar-key .legend-today{height:8px;width:8px;border:1.5px solid #6D8FBE;border-radius:50%;background:transparent}
+.calendar-key .missing-key b{font-size:8px;line-height:1;display:grid;place-items:center;width:12px;height:12px;border-radius:4px;background:#FAF1E2;color:#79551F}
+.calendar-footnote{font-size:11px;line-height:1.8;margin-top:15px}
+:root[data-theme="dark"] .calendar-grid .logged-day{background:#3B3453;color:#DED2F9}
+:root[data-theme="dark"] .calendar-grid .today{border-color:#93B5F5;background:#283D59;color:#BDD4FA;box-shadow:0 0 0 2px #93B5F50D}
+:root[data-theme="dark"] .calendar-grid .missing-day{background:#403628;color:#F2CB87}
+:root[data-theme="dark"] .calendar-grid .today.logged-day{background:#3B3453;color:#DED2F9;border-color:#93B5F5}
+:root[data-theme="dark"] .calendar-grid .today.missing-day{background:#403628;color:#F2CB87;border-color:#93B5F5}
+:root[data-theme="dark"] .calendar-key .legend-logged{color:#C8B7F0}
+:root[data-theme="dark"] .calendar-key .legend-today{background:transparent;border-color:#93B5F5}
+:root[data-theme="dark"] .calendar-key .missing-key b{background:#403628;color:#F2CB87}
+/* Tooltip hover, focus, touch and Escape behavior is controlled by the chart component. */
+.weekly-card .premium-chart .bar .chart-tooltip{pointer-events:auto;visibility:hidden;opacity:0;top:auto;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);min-width:128px;max-width:160px;font-size:11px}
+.weekly-card .premium-chart .bar .chart-tooltip[data-visible="true"]{visibility:visible;opacity:1}
+.weekly-card .premium-chart .bar .chart-tooltip[hidden]{display:none!important}
+.weekly-card .premium-chart .bar .chart-tooltip strong{font-size:12px}
+.weekly-card .premium-chart .bar:has(.chart-tooltip[data-visible="true"]) .bar-value{opacity:0}
+.premium-chart .bar-col>span{font-size:11px}
+/* Champagne is reserved for small achievement details, never low-contrast body copy. */
+.garden-count>svg,.achievement-modal-kicker>svg{color:#A67F49}
+:root[data-theme="dark"] .garden-count>svg,:root[data-theme="dark"] .achievement-modal-kicker>svg{color:var(--champagne)}
+.achievement-unlocked-modal .achievement-modal-pearl{background:radial-gradient(ellipse,#DFC29725,#EADBF64D 44%,transparent 73%)}
+:root[data-theme="dark"] .achievement-unlocked-modal .achievement-modal-pearl{background:radial-gradient(ellipse,#DFC29716,#D8B4FE1A 44%,transparent 73%)}
+.achievement-modal-art .achievement-sparkles>span:nth-child(3),.achievement-modal-art .achievement-sparkles>span:nth-child(5){color:#A67F49}
+:root[data-theme="dark"] .achievement-modal-art .achievement-sparkles>span:nth-child(3),:root[data-theme="dark"] .achievement-modal-art .achievement-sparkles>span:nth-child(5){color:var(--champagne)}
+@media(hover:hover){
+  .calendar-grid button:hover{filter:brightness(.98)}
+  :root[data-theme="dark"] .calendar-grid button:hover{filter:brightness(1.12)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .banner-achievement-flower{transition:filter .25s ease}
+  .premium-chart .bar .chart-tooltip{transition:opacity .15s ease}
+  .calendar-grid button{transition:background-color .15s ease,border-color .15s ease,filter .15s ease,transform .15s ease}
+}
+@media(min-width:1600px){
+  html:root .welcome-banner{grid-template-columns:minmax(0,1fr) 215px;padding:26px 35px}
+  .welcome-banner .banner-botanical{width:215px;height:190px}
+  .premium-grid .premium-ring{width:235px;height:235px}
+}
+@media(max-width:1250px){
+  html:root .welcome-banner{grid-template-columns:minmax(0,1fr) 165px;gap:12px;padding:22px 26px}
+  .welcome-banner .banner-botanical{width:165px;height:165px}
+  .premium-grid .premium-ring{width:215px;height:215px}
+  .premium-ring .premium-ring-label{inset:21px}
+}
+@media(max-width:950px){
+  html:root .welcome-banner{grid-template-columns:minmax(0,1fr) 135px;gap:10px;padding:23px}
+  .welcome-banner .banner-botanical{width:135px;height:145px}
+  .welcome-banner h1{font-size:26px}
+  .premium-grid .premium-ring{width:200px;height:200px}
+  .semester-progress-caption>strong{font-size:27px}
+}
+@media(max-width:800px){
+  .sidebar>.sidebar-note{display:none}
+  html:root .welcome-banner{grid-template-columns:minmax(0,1fr) 145px}
+  .welcome-banner .banner-botanical{width:145px;height:150px}
+  .page-header:not(.welcome-banner) .welcome-copy{min-width:0}
+  .sidebar .school{display:none}
+}
+@media(max-width:650px){
+  html:root .welcome-banner{grid-template-columns:minmax(0,1fr) 98px;padding:21px;gap:9px}
+  .welcome-banner .banner-botanical{width:98px;height:125px;align-self:center}
+  .welcome-banner h1{font-size:24px}
+  .welcome-banner .eyebrow{font-size:8px;line-height:1.8;letter-spacing:1px}
+  .welcome-banner p{font-size:12px;line-height:1.8}
+  .welcome-banner .banner-note{display:none}
+  .welcome-banner .header-action{margin-top:13px}
+  .welcome-banner .header-action .primary{padding:10px 14px;font-size:12px;gap:7px}
+  .premium-grid .premium-ring{width:230px;height:230px}
+  .premium-ring .premium-ring-label{inset:23px}
+  .semester-progress-caption{margin:5px 0 18px}
+  .calendar-grid button{min-height:34px}
+  .calendar-key{font-size:11px}
+  .chart-note{font-size:10px}
+}
+@media(max-width:420px){
+  html:root .welcome-banner{grid-template-columns:minmax(0,1fr) 74px;padding:20px 17px;gap:7px}
+  .welcome-banner .banner-botanical{width:74px;height:100px}
+  .welcome-banner h1{font-size:22px;letter-spacing:-.6px}
+  .welcome-banner .eyebrow{font-size:7px}
+  .welcome-banner p{font-size:12px}
+  .premium-grid .premium-ring{width:220px;height:220px}
+  .semester-progress-caption>strong{font-size:28px}
+  .calendar-grid{gap:7px 3px}
+  .calendar-grid button{min-height:30px}
+  .calendar-key{gap:12px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-banner .banner-achievement-flower,.ring-flower-glow,.calendar-grid button,.premium-chart .chart-tooltip{animation:none!important;transition:none!important;transform:none!important}
+  .premium-chart .chart-tooltip{transform:translateX(-50%)!important}
+}
+/* Keep the circle circular when a narrow column constrains its maximum width. */
+.premium-grid .premium-ring{height:auto;aspect-ratio:1}
+.weekly-card .premium-chart .bar .bar-value{opacity:1}
+.weekly-card .premium-chart .bar:has(.chart-tooltip[data-visible="true"]) .bar-value{opacity:0}
+@media(max-width:420px){.welcome-banner .header-action .primary{font-size:11px;padding:10px;gap:5px}.welcome-banner .header-action .primary>svg{width:15px;height:15px}}
+:root[data-theme="dark"] .welcome-banner{box-shadow:var(--banner-shadow)}

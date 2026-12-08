@@ -1,0 +1,5 @@
+{
+  "asset": "public/artwork/welcome-glass-flower.png",
+  "mode": "built-in image_gen, transparent background extraction",
+  "prompt": "Use case: background-extraction. Edit target: the single attached dark-background iridescent glass flower. Remove ONLY the dark black/navy background and isolate the exact existing flower as a transparent PNG for a website welcome banner. Preserve its distinctive layered rounded translucent pink-violet and blue glass petals, glass rosebud-like center, lighting, perspective, highlights, delicate internal reflections and original asymmetrical silhouette. Do not redesign it into a different flower, do not add stems or leaves, and do not substitute the previous lavender-gold achievement flowers. Preserve the luminous pink and blue highlights while making all background pixels truly transparent. Center the full flower head on a square transparent canvas with 10% padding and no clipped petals. No text, no watermark, no checkerboard, no surrounding rectangle. The flower should remain legible on light pastel and soft midnight backgrounds."
+}

@@ -1,0 +1,138 @@
+/* Shared appearance tokens also apply to future authentication screens. */
+:root {
+  color-scheme: light;
+  --surface:#FFFFFF; --surface-soft:#F7F8FC; --border:#E3E7F0;
+  --text:#273653; --secondary:#657187; --accent:#75629F;
+  --focus:#75629F; --success:#376C50; --warning:#805B18; --error:#A13F4C;
+  --celebration:#8253A8;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --navy:#F1F5F9; --cloud:#111827; --muted:#94A3B8; --line:#334155;
+  --surface:#1E293B; --surface-soft:#253247; --border:#334155;
+  --text:#F1F5F9; --secondary:#94A3B8; --accent:#B8A9F0;
+  --blue:#93B5F5; --lavender:#B8A9F0; --mint:#8DD8B5;
+  --focus:#B8A9F0; --success:#8DD8B5; --warning:#F2CB87; --error:#F0A3AC;
+  --celebration:#D8B4FE;
+}
+/* Readable secondary copy in the original pastel light theme. */
+.school span,.nav-label,.nav,.sidebar-note p,.person small,.student-block small,
+.breadcrumb,.icon-button,.eyebrow,.page-header p,.subtle,.semester-tag,
+.card-kicker,.ring-inner>span:not(.ring-flower),.progress-caption p,
+.weekly-total strong span,.y-axis,.bar-col>span,.bar span,.chart-note,
+.chart-note>span:last-child,.calendar-grid .day-name,.calendar-grid button,
+.calendar-key,.section-heading p,.milestone strong,.milestone>span,
+.quote-content>span:last-child,th,td,td small,.page-footer,.export-footer small,
+label,label>span,legend,.demo-note,.toast button,.welcome small {
+  color:var(--secondary);
+}
+.soft-label,.demo-pill,.percent-pill,.text-btn {color:var(--accent)}
+.growth,.badge {color:var(--success)}
+input::placeholder,textarea::placeholder{color:var(--secondary);opacity:1}
+input:disabled{color:var(--secondary);opacity:1}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.theme-control{position:relative;flex-shrink:0;z-index:12}
+.theme-trigger{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--secondary);border:1px solid var(--border);border-radius:11px;min-width:38px;min-height:38px;padding:9px 11px}
+.theme-trigger:hover{background:var(--surface-soft);color:var(--accent)}
+.theme-trigger-label{font-size:11px;font-weight:500}
+.theme-popover{position:absolute;right:0;top:calc(100% + 10px);width:224px;padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 45px #11182722;animation:appear .15s ease}
+.theme-popover fieldset{border:0;padding:3px;margin:0;min-width:0}
+.theme-popover legend{font:600 13px 'DM Sans',sans-serif;color:var(--text);padding:8px 8px 0}
+.theme-popover p{font-size:11px;color:var(--secondary);margin:5px 8px 12px}
+.theme-option{position:relative;display:flex;flex-direction:row;align-items:center;gap:10px;border:1px solid transparent;border-radius:10px;padding:12px 10px;cursor:pointer;color:var(--secondary);min-height:45px}
+.theme-option:hover{background:var(--surface-soft)}
+.theme-option:has(input:checked){background:#eee9fa;border-color:#ded4f1;color:#655087}
+.theme-option input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.theme-option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.theme-option>span{font-size:13px;color:inherit;font-weight:500}
+.theme-option small{display:block;font-size:11px;color:var(--secondary);font-weight:400;margin-top:3px}
+.theme-selected{margin-left:auto}
+.welcome-theme{position:absolute;right:25px;top:25px}
+:root[data-theme="dark"] body{background:#111827;color:#F1F5F9}
+:root[data-theme="dark"] .sidebar{background:#172132;border-color:var(--border)}
+:root[data-theme="dark"] .brand-mark{background:#302F49;color:var(--accent)}
+:root[data-theme="dark"] .brand-dot{color:var(--accent)}
+:root[data-theme="dark"] .nav.active{background:#302F49;color:#DCD5F7}
+:root[data-theme="dark"] .nav.active svg{color:var(--accent)}
+:root[data-theme="dark"] .nav-count{background:#3B3756;color:#DCD5F7}
+:root[data-theme="dark"] .sidebar-note{background:linear-gradient(140deg,#233344,#2B2D44);border-color:var(--border)}
+:root[data-theme="dark"] .little-leaf{color:var(--mint)}
+:root[data-theme="dark"] .tiny-stars,:root[data-theme="dark"] .greeting-spark{color:var(--accent)}
+:root[data-theme="dark"] .person,:root[data-theme="dark"] .topbar{border-color:var(--border)}
+:root[data-theme="dark"] .avatar{background:#333C50;color:#D2C8F6;border-color:#1E293B;box-shadow:0 0 0 1px #475569}
+:root[data-theme="dark"] .slash,:root[data-theme="dark"] .footer-divider{color:#64748B}
+:root[data-theme="dark"] .demo-pill,:root[data-theme="dark"] .soft-label,:root[data-theme="dark"] .percent-pill{background:#302F49;color:#C8BBF5}
+:root[data-theme="dark"] .icon-button i{background:var(--blue);border-color:#172132}
+:root[data-theme="dark"] .primary{background:#B8A9F0;color:#201B35;border-color:#B8A9F0;box-shadow:0 4px 18px #0B102620}
+:root[data-theme="dark"] .primary:hover{background:#C8BBF7;border-color:#C8BBF7}
+:root[data-theme="dark"] .green-dot{background:var(--mint)}
+:root[data-theme="dark"] .card{background:var(--surface);border-color:var(--border);box-shadow:0 5px 24px #080E1915}
+:root[data-theme="dark"] .progress-card{background:linear-gradient(145deg,#272C43,#1E293B 80%)}
+:root[data-theme="dark"] .weekly-card{background:linear-gradient(145deg,#223047,#1E293B 80%)}
+:root[data-theme="dark"] .admin-stats .card:nth-child(1){background:#252D43}
+:root[data-theme="dark"] .admin-stats .card:nth-child(2){background:#223248}
+:root[data-theme="dark"] .admin-stats .card:nth-child(3){background:#20352F}
+:root[data-theme="dark"] .admin-stats .card:nth-child(4){background:#35312C}
+:root[data-theme="dark"] .admin-stats .card:nth-child(3) h2{color:var(--success)}
+:root[data-theme="dark"] .admin-stats .card:nth-child(4) h2{color:var(--warning)}
+:root[data-theme="dark"] .progress-ring{background:conic-gradient(from 215deg,#93B5F5 0deg,#B8A9F0 var(--progress),#354058 var(--progress),#354058 360deg)}
+:root[data-theme="dark"] .ring-inner{background:#222B40}
+:root[data-theme="dark"] .progress-ring:after{border-color:#4B4968}
+:root[data-theme="dark"] .ring-flower{color:var(--celebration)}
+:root[data-theme="dark"] .ring-inner strong span{color:var(--secondary)}
+:root[data-theme="dark"] .mint-check{background:#29463C;color:var(--mint)}
+:root[data-theme="dark"] .progress-caption strong{color:#CED8E6}
+:root[data-theme="dark"] .bars{background-image:repeating-linear-gradient(to top,transparent 0,transparent 46px,#334155 47px,#334155 48px)}
+:root[data-theme="dark"] .bar{background:var(--blue)}
+:root[data-theme="dark"] .bar-1,:root[data-theme="dark"] .bar-4{background:var(--accent)}
+:root[data-theme="dark"] .bar-3{background:var(--mint)}
+:root[data-theme="dark"] .bar-5,:root[data-theme="dark"] .bar-6{background:#475569}
+:root[data-theme="dark"] .blue-dot{background:var(--blue)}
+:root[data-theme="dark"] .calendar-grid .logged-day{background:#35314E;color:#D3C6FF}
+:root[data-theme="dark"] .calendar-grid .today{border-color:var(--blue);color:#BDD3FF;background:#2A3E5D}
+:root[data-theme="dark"] .calendar-grid button:hover{background:#334155;color:var(--text)}
+:root[data-theme="dark"] .calendar-grid button i,:root[data-theme="dark"] .calendar-key i{background:var(--accent)}
+:root[data-theme="dark"] .calendar-key span:last-child i{border-color:var(--blue);background:transparent}
+:root[data-theme="dark"] .section-heading>svg{color:var(--accent)}
+:root[data-theme="dark"] .milestone-track:before{background:#3B435A}
+:root[data-theme="dark"] .milestone-icon{background:#30354B;color:#B5AACF;border-color:var(--surface)}
+:root[data-theme="dark"] .milestone.achieved .milestone-icon{background:#29463C;color:var(--mint)}
+:root[data-theme="dark"] .milestone.achieved strong{color:var(--mint)}
+:root[data-theme="dark"] .encouragement{background:linear-gradient(115deg,#302F49,#26334B);border-color:#403E5B}
+:root[data-theme="dark"] .quote-icon{color:var(--celebration)}
+:root[data-theme="dark"] .plant{opacity:.6}
+:root[data-theme="dark"] .plant i{background:linear-gradient(45deg,#609C86,#8DD8B5)}
+:root[data-theme="dark"] .stem{background:#79B49A}
+:root[data-theme="dark"] .pot{background:#6F638F}
+:root[data-theme="dark"] th{background:#253247;border-color:var(--border)}
+:root[data-theme="dark"] td{border-color:var(--border);color:#CBD5E1}
+:root[data-theme="dark"] td:first-child,:root[data-theme="dark"] .hours{color:var(--text)}
+:root[data-theme="dark"] tbody tr:hover{background:#253247}
+:root[data-theme="dark"] .badge{background:#29463C;color:var(--success)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#334155;border-color:#475569;color:var(--text)}
+:root[data-theme="dark"] input:disabled{background:#253247;color:var(--secondary)}
+:root[data-theme="dark"] input[type="checkbox"],:root[data-theme="dark"] input[type="radio"]{accent-color:var(--accent)}
+:root[data-theme="dark"] .search{background:#334155;border-color:#475569}
+:root[data-theme="dark"] .search input{background:transparent}
+:root[data-theme="dark"] fieldset{border-color:var(--border)}
+:root[data-theme="dark"] .secondary{background:#293548;border-color:#475569;color:var(--text)}
+:root[data-theme="dark"] .modal-backdrop{background:#090F1CCC}
+:root[data-theme="dark"] .error{background:#462D3B;color:var(--error)}
+:root[data-theme="dark"] .toast{background:#23362F;border-color:#486455;color:var(--text);box-shadow:0 10px 40px #080E1966}
+:root[data-theme="dark"] .toast>svg{color:var(--success)}
+:root[data-theme="dark"] .welcome{background:radial-gradient(at 20% 20%,#302F4966,transparent 60%),radial-gradient(at 90% 80%,#263D5966,transparent 60%),#111827}
+:root[data-theme="dark"] .theme-option:has(input:checked){background:#35314E;border-color:#5E527F;color:#DCD5F7}
+:root[data-theme="dark"] .theme-option input{background:transparent}
+@media(prefers-reduced-motion:no-preference){
+  body,.sidebar,.card,.nav,.topbar,.brand-mark,.avatar,.sidebar-note,
+  .encouragement,.ring-inner,.primary,.secondary,input,textarea,select,
+  th,td,.toast,.theme-trigger,.theme-popover,.theme-option,.soft-label,.demo-pill{
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+}
+@media(max-width:1000px){.theme-trigger-label{display:none}}
+@media(max-width:520px){.top-right{gap:8px}.top-right .demo-pill{display:none}.theme-trigger{min-width:34px;min-height:34px;padding:7px}.theme-popover{width:210px;right:-40px}}
+/* Lift placeholder contrast on the lighter slate input surface. */
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#B5C1D1}

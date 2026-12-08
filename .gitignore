@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+.vercel
+
+# Local screenshots, guides, exports and working files may contain student data.
+[Pp]ictures*/
+output/
+tmp/
+.DS_Store
+*.log
+.codex/
+.agents/
+.aws/
+# Keep operational deployment notes local; publish source/configuration templates.

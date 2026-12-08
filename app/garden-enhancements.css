@@ -1,0 +1,95 @@
+/* Preserve the flower images and card geometry; enhance only light and motion. */
+.achievement-garden .unlocked .achievement-art::before{
+  content:'';position:absolute;inset:14% 12%;z-index:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,#FFF9E480 0%,#ECDCF55C 38%,#E4DCF126 57%,transparent 75%);
+  filter:blur(12px);
+}
+.achievement-garden .unlocked .achievement-flower{
+  opacity:1;filter:drop-shadow(0 0 8px #F7DEB93B) drop-shadow(0 3px 14px #C5ACDE36);
+}
+.achievement-garden .locked .achievement-flower{
+  opacity:.9;filter:saturate(.72) drop-shadow(0 5px 10px #B8A2CD15);
+}
+:root[data-theme="dark"] .achievement-garden .unlocked .achievement-art::before{
+  background:radial-gradient(ellipse,#EED8AD20 0%,#D8B4FE1C 38%,#C7B9E80C 58%,transparent 75%);
+}
+:root[data-theme="dark"] .achievement-garden .unlocked .achievement-flower{
+  filter:drop-shadow(0 0 9px #F2CB8729) drop-shadow(0 3px 16px #D8B4FE33);
+}
+:root[data-theme="dark"] .achievement-garden .locked .achievement-flower{
+  opacity:.9;filter:saturate(.72) drop-shadow(0 5px 10px #B8A9F010);
+}
+.garden-progress{margin-top:25px;padding-top:21px;border-top:1px solid var(--border)}
+.garden-progress-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.garden-progress-heading .eyebrow{font-size:9px;letter-spacing:1.4px}
+.garden-progress-heading strong{display:block;font:600 15px Manrope,sans-serif;letter-spacing:-.2px;margin-top:7px;color:var(--text)}
+.garden-progress-heading>span{font-size:12px;color:var(--secondary);text-align:right}
+.garden-progress-track{height:7px;border-radius:20px;background:#ECE7F3;overflow:hidden;margin-top:16px}
+.garden-progress-track>span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,#C9B5E5,#B8CEF4 65%,#B6D5C6)}
+.garden-progress-scale{display:flex;justify-content:space-between;gap:15px;font-size:10px;color:var(--secondary);margin-top:8px}
+:root[data-theme="dark"] .garden-progress-track{background:#3C3B53}
+:root[data-theme="dark"] .garden-progress-track>span{background:linear-gradient(90deg,#B8A9F0,#93B5F5 65%,#8DD8B5)}
+/* The native modal supplies focus containment and makes the background inert. */
+.achievement-unlocked-modal{
+  width:min(440px,calc(100vw - 36px));max-height:calc(100dvh - 48px);height:fit-content;
+  margin:auto;padding:34px 35px 27px;position:fixed;inset:0;overflow-y:auto;
+  color:var(--text);background:var(--surface);border:1px solid #E4D8F0;border-radius:27px;
+  text-align:center;box-shadow:0 20px 90px #27365329;isolation:isolate;
+}
+.achievement-unlocked-modal::backdrop{background:#27365366;backdrop-filter:blur(7px)}
+.achievement-modal-close{position:absolute;top:13px;right:13px;border-radius:50%;z-index:3}
+.achievement-modal-kicker{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.7px;color:var(--accent);font-weight:600;margin-top:8px}
+.achievement-modal-art{height:215px;width:230px;max-width:100%;margin:15px auto 7px;position:relative;display:grid;place-items:center;isolation:isolate}
+.achievement-modal-pearl{position:absolute;inset:7% -4%;border-radius:50%;background:radial-gradient(ellipse,#FFF8DB80,#EADBF64D 44%,transparent 73%);filter:blur(13px);z-index:0}
+.achievement-modal-art>.achievement-flower{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 0 10px #F4DBAF40) drop-shadow(0 5px 17px #C3A6DC30)}
+.achievement-modal-hours{display:block;font-size:9px;letter-spacing:1.2px;color:var(--secondary);line-height:1.8;margin-top:6px}
+.achievement-unlocked-modal h2{font:650 29px Manrope,sans-serif;letter-spacing:-.7px;line-height:1.4;margin:10px 0}
+.achievement-unlocked-modal p{font-size:13px;line-height:1.9;color:var(--secondary);margin:12px auto 25px;max-width:330px}
+.achievement-unlocked-modal>.primary{min-width:190px;min-height:43px}
+.achievement-modal-continue{display:block;margin:16px auto 0;padding:5px 10px;font-size:11px}
+.achievement-sparkles{position:absolute;inset:0;pointer-events:none;z-index:2}
+.achievement-sparkles>span{position:absolute;display:block;color:#BEA5D7;font-size:18px;opacity:.6;line-height:1}
+.achievement-sparkles>span:nth-child(1){left:8%;top:25%;font-size:16px}
+.achievement-sparkles>span:nth-child(2){right:8%;top:15%;font-size:22px}
+.achievement-sparkles>span:nth-child(3){left:0;top:61%;font-size:13px;color:#C2A474}
+.achievement-sparkles>span:nth-child(4){right:0;top:65%;font-size:15px}
+.achievement-sparkles>span:nth-child(5){left:29%;top:4%;font-size:12px;color:#C2A474}
+.achievement-sparkles>span:nth-child(6){right:20%;bottom:9%;font-size:12px}
+:root[data-theme="dark"] .achievement-unlocked-modal{border-color:#574866;background:linear-gradient(145deg,#2A2D43,#1E293B 68%);box-shadow:0 20px 90px #080D2066}
+:root[data-theme="dark"] .achievement-unlocked-modal::backdrop{background:#080E1CC2}
+:root[data-theme="dark"] .achievement-modal-pearl{background:radial-gradient(ellipse,#F2CB871A,#D8B4FE1A 44%,transparent 73%)}
+:root[data-theme="dark"] .achievement-modal-art>.achievement-flower{filter:drop-shadow(0 0 10px #F2CB8724) drop-shadow(0 5px 18px #D8B4FE33)}
+:root[data-theme="dark"] .achievement-sparkles>span{color:#D8B4FE}
+:root[data-theme="dark"] .achievement-sparkles>span:nth-child(3),:root[data-theme="dark"] .achievement-sparkles>span:nth-child(5){color:#F2CB87}
+@media(prefers-reduced-motion:no-preference){
+  .garden-progress-track>span{transition:width .65s ease}
+  .achievement-unlocked-modal[open]{animation:achievement-modal-appear .3s ease-out both}
+  .achievement-unlocked-modal[open] .achievement-modal-art>.achievement-flower{animation:pearl-bloom 1s cubic-bezier(.18,.65,.25,1) both}
+  .achievement-unlocked-modal[open] .achievement-modal-pearl{animation:pearl-reveal 1.2s ease-out both}
+  .achievement-unlocked-modal[open] .achievement-sparkles>span{animation:delicate-sparkle 2.8s ease-in-out both;animation-delay:calc(var(--sparkle)*.13s)}
+  .premium-ring-label>.achievement-flower{animation:ring-flower-reveal .4s ease-out both}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .achievement-garden .unlocked:hover .achievement-flower{animation:pearl-hover-float 3s ease-in-out infinite}
+}
+@keyframes pearl-hover-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pearl-bloom{from{opacity:0;transform:scale(.89) translateY(5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes delicate-sparkle{0%,100%{opacity:0;transform:scale(.8)}35%{opacity:.75;transform:scale(1)}70%{opacity:.3;transform:scale(.95)}}
+@keyframes pearl-reveal{from{opacity:0}to{opacity:1}}
+@keyframes achievement-modal-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ring-flower-reveal{from{opacity:.3}to{opacity:1}}
+@media(max-width:520px){
+  .garden-progress{margin-top:20px;padding-top:17px}.garden-progress-heading{gap:10px;align-items:flex-start}
+  .garden-progress-heading .eyebrow{font-size:8px;letter-spacing:1px}.garden-progress-heading strong{font-size:13px}
+  .garden-progress-heading>span{font-size:10px;max-width:100px;line-height:1.8;padding-top:3px}
+  .garden-progress-scale{font-size:9px}.garden-progress-track{height:6px;margin-top:13px}
+  .achievement-unlocked-modal{padding:30px 22px 24px;border-radius:23px}
+  .achievement-modal-art{height:190px;width:205px;margin-top:10px}.achievement-unlocked-modal h2{font-size:26px}
+  .achievement-unlocked-modal p{font-size:12px}.achievement-modal-kicker{font-size:8px}
+  .achievement-modal-hours{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .achievement-garden .achievement-flower,.achievement-unlocked-modal,.achievement-unlocked-modal *,
+  .garden-progress-track>span,.premium-ring-label>.achievement-flower{animation:none!important;transition:none!important;transform:none!important}
+  .achievement-sparkles{display:none}
+}

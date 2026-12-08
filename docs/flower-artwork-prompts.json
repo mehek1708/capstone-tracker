@@ -1,0 +1,22 @@
+[
+  {
+    "asset": "public/achievements/beginning.png",
+    "mode": "built-in image_gen; background-extraction; transparent_background=true",
+    "prompt": "Use case: background-extraction. Asset type: premium achievement badge flower for an educational productivity website. Edit target: first image: the pale lavender iridescent glass tulip on a slender golden stem with two glass leaves. Preserve its tall stem and rounded closed petals. The fifth image is only a layout guide showing which flower belongs to each milestone. Isolate ONLY this specified individual flower from its reference. Preserve the original silhouette, glass/chrome material, colors and intricate reflections as closely as possible. Remove all checkerboard patterns, solid backgrounds, pedestal, text, UI, and any unrelated objects. Deliver one complete centered flower with genuine alpha transparency, generous 8% padding and no clipped stem/petals, no border, no added text. Keep the object opaque enough to read on both midnight navy and pale lavender surfaces. Do not reproduce the montage."
+  },
+  {
+    "asset": "public/achievements/growing.png",
+    "mode": "built-in image_gen; background-extraction; transparent_background=true",
+    "prompt": "Use case: background-extraction. Asset type: premium achievement badge flower for an educational productivity website. Edit target: second image: the glowing cobalt blue and violet glass lotus, with pointed upright petals and luminous cyan interior. The fifth image is only a layout guide showing which flower belongs to each milestone. Isolate ONLY this specified individual flower from its reference. Preserve the original silhouette, glass/chrome material, colors and intricate reflections as closely as possible. Remove all checkerboard patterns, solid backgrounds, pedestal, text, UI, and any unrelated objects. Deliver one complete centered flower with genuine alpha transparency, generous 8% padding and no clipped stem/petals, no border, no added text. Keep the object opaque enough to read on both midnight navy and pale lavender surfaces. Do not reproduce the montage."
+  },
+  {
+    "asset": "public/achievements/blossoming.png",
+    "mode": "built-in image_gen; background-extraction; transparent_background=true",
+    "prompt": "Use case: background-extraction. Asset type: premium achievement badge flower for an educational productivity website. Edit target: third image: the elegant silver-blue chrome lily on a stem with leaves. Preserve the reflective metallic finish and curved petals. Remove the pedestal along with the background. The fifth image is only a layout guide showing which flower belongs to each milestone. Isolate ONLY this specified individual flower from its reference. Preserve the original silhouette, glass/chrome material, colors and intricate reflections as closely as possible. Remove all checkerboard patterns, solid backgrounds, pedestal, text, UI, and any unrelated objects. Deliver one complete centered flower with genuine alpha transparency, generous 8% padding and no clipped stem/petals, no border, no added text. Keep the object opaque enough to read on both midnight navy and pale lavender surfaces. Do not reproduce the montage."
+  },
+  {
+    "asset": "public/achievements/full-bloom.png",
+    "mode": "built-in image_gen; background-extraction; transparent_background=true",
+    "prompt": "Use case: background-extraction. Asset type: premium achievement badge flower for an educational productivity website. Edit target: fourth image: the open faceted pink and lavender crystal blossom with sparkling stamens, seen at a slight angle. The fifth image is only a layout guide showing which flower belongs to each milestone. Isolate ONLY this specified individual flower from its reference. Preserve the original silhouette, glass/chrome material, colors and intricate reflections as closely as possible. Remove all checkerboard patterns, solid backgrounds, pedestal, text, UI, and any unrelated objects. Deliver one complete centered flower with genuine alpha transparency, generous 8% padding and no clipped stem/petals, no border, no added text. Keep the object opaque enough to read on both midnight navy and pale lavender surfaces. Do not reproduce the montage."
+  }
+]

@@ -1,0 +1,31 @@
+/* Color-matched glows sit outside each surface without changing layout. */
+.card,.stat-tile,.garden-achievement,.student-block,.sidebar-note,.reflection-strip,
+.encouragement,.welcome-banner,.configuration-note,.auth-story{
+  --glow:178 163 214;
+}
+.stat-tile.lavender,.progress-card,.achievement-garden,.garden-achievement,.sidebar-note,.supervisor-focus{--glow:178 156 224}
+.stat-tile.powder,.weekly-card,.calendar-card,.cohort-card,.configuration-note{--glow:147 181 245}
+.stat-tile.mint,.reflection-strip{--glow:141 205 172}
+.admin-stats .card:nth-child(1){--glow:184 169 240}
+.admin-stats .card:nth-child(2){--glow:147 181 245}
+.admin-stats .card:nth-child(3){--glow:141 216 181}
+.admin-stats .card:nth-child(4){--glow:242 203 135}
+.calendar-companion,.exit-card{--glow:184 169 240}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .stat-tile{--glow-strength:.13}
+.card,.stat-tile,.garden-achievement,.student-block,.sidebar-note,.reflection-strip,.encouragement,.welcome-banner,.configuration-note,.auth-story{--glow-strength:.22}
+@media(hover:hover){
+  html:root .card:hover,html:root .stat-tile:hover,html:root .garden-achievement:hover,
+  html:root .student-block:hover,html:root .sidebar-note:hover,html:root .reflection-strip:hover,
+  html:root .encouragement:hover,html:root .welcome-banner:hover,
+  html:root .configuration-note:hover,html:root .auth-story:hover{
+    box-shadow:0 8px 22px rgb(var(--glow) / calc(var(--glow-strength) * .7)),0 0 34px 3px rgb(var(--glow) / var(--glow-strength));
+  }
+}
+html:root .card:focus-within,html:root .stat-tile:focus-within,html:root .student-block:focus-within{box-shadow:0 0 0 1px rgb(var(--glow) / .55),0 0 28px rgb(var(--glow) / .18)}
+.premium-ring-label>.ring-lily{width:65px;height:62px;margin:-8px auto -2px;filter:drop-shadow(0 2px 8px #B8A9F026)}
+.banner-botanical .lavender-lily{width:190px;bottom:13px}
+.lavender-lily{filter:drop-shadow(0 3px 9px #A595D51A)}
+.exit-demo-return{display:block;margin:18px auto 0}
+.account-access{font-size:12px;padding:10px}
+@media(prefers-reduced-motion:no-preference){.card,.stat-tile,.garden-achievement,.student-block,.sidebar-note,.reflection-strip,.encouragement,.welcome-banner,.configuration-note,.auth-story{transition:box-shadow .25s ease,transform .2s ease,border-color .2s ease,background-color .2s ease}}
+@media(prefers-reduced-motion:reduce){.card,.stat-tile,.garden-achievement,.student-block,.sidebar-note,.reflection-strip,.encouragement,.welcome-banner,.configuration-note,.auth-story{transition:none!important}}
