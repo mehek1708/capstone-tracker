@@ -10,6 +10,8 @@ import type {LiveAdapter} from './workspace-types';
 import LiveManagement,{LiveProfile} from './LiveManagement';
 import useScrollScenes from './useScrollScenes';
 import AchievementModal from './AchievementModal';
+import HolidayGreeting from './HolidayGreeting';
+import {holidayOn,holidayStorageKey} from './academic-holidays.mjs';
 import {achievementScope,readAchievementJournal,ensureAchievementBaseline,recordAchievementProgress,claimNextAchievement} from './achievements.mjs';
 import {canPerform,workspaceViews} from './workspace.mjs';
 import {downloadExcel} from './export';
@@ -37,6 +39,9 @@ export default function Page({live}:{live?:LiveAdapter}){
   const[settings,setSettings]=useState<Schedule>(live?.snapshot.settings||defaults);const[loggedOut,setLoggedOut]=useState(false);const[exporting,setExporting]=useState(false);
   const[saving,setSaving]=useState(false);
   const liveClaiming=useRef(false);
+  const[holiday,setHoliday]=useState<{date:string;title:string;message:string}|null>(null);
+  const[holidayChecked,setHolidayChecked]=useState(false);
+  const dismissedHolidays=useRef(new Set<string>());
   const[celebration,setCelebration]=useState<{hours:number;title:string}|null>(null);
   const[achievementJournal,setAchievementJournal]=useState<Record<string,{earned:number[];celebrated:number[];pending:number[]}>>({});
   const[selectedDate,setSelectedDate]=useState('');const[entryDate,setEntryDate]=useState('');
@@ -50,6 +55,12 @@ export default function Page({live}:{live?:LiveAdapter}){
   useEffect(()=>{if(live){setLoaded(true);return}try{const saved=localStorage.getItem(storageKey);if(saved){const d=JSON.parse(saved);setAchievementJournal(readAchievementJournal(d.achievementJournal));if(Array.isArray(d.entries))setEntries(d.entries);setSettings({...defaults,...d.settings});setName(d.name||students[0].name)}else{const previous=localStorage.getItem('capstone-sample-v2');if(previous){const d=JSON.parse(previous);if(Array.isArray(d.entries)&&d.entries.length){const own=d.entries as Entry[];setEntries([...seed.filter(e=>!own.some(o=>o.student===e.student&&o.date===e.date&&o.start<e.end&&o.end>e.start)),...own]);}if(d.name?.trim())setName(d.name);}}}catch{}setLoaded(true)},[]);
   useEffect(()=>{if(loaded&&!live){try{localStorage.setItem(storageKey,JSON.stringify({entries,settings,name,achievementJournal}))}catch{setToast('Browser storage is unavailable. Changes will last for this visit only.')}}},[entries,settings,name,achievementJournal,loaded]);
   useEffect(()=>{if(live){setEntries(live.snapshot.entries);setSettings(live.snapshot.settings);setName(me.name)}},[live?.snapshot]);
+  useEffect(()=>{
+    if(!loaded||!live||admin){setHolidayChecked(true);return}
+    function checkHoliday(){const greeting=holidayOn(today());if(greeting){let seen=dismissedHolidays.current.has(greeting.date);try{seen=seen||localStorage.getItem(holidayStorageKey(studentId,greeting.date))==='seen'}catch{}setHoliday(seen?null:greeting)}else setHoliday(null);setHolidayChecked(true)}
+    checkHoliday();const timer=setInterval(checkHoliday,60000);return()=>clearInterval(timer);
+  },[loaded,studentId,admin,!!live]);
+  function dismissHoliday(){if(holiday){dismissedHolidays.current.add(holiday.date);try{localStorage.setItem(holidayStorageKey(studentId,holiday.date),'seen')}catch{}}setHoliday(null)}
   useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),6500);return()=>clearTimeout(t)}},[toast]);
   useEffect(()=>{if(!modal)return;const previous=document.activeElement as HTMLElement;const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setModal(false);if(e.key==='Tab'){const items=Array.from(modalRef.current?.querySelectorAll<HTMLElement>('button,input,textarea,select')||[]).filter(x=>!x.hasAttribute('disabled'));const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};document.addEventListener('keydown',onKey);return()=>{document.removeEventListener('keydown',onKey);previous?.focus()}},[modal]);
   const activeEntries=entries.filter(e=>(!settings.start||e.date>=settings.start)&&(!settings.end||e.date<=settings.end));
@@ -59,7 +70,7 @@ export default function Page({live}:{live?:LiveAdapter}){
   useEffect(()=>{
     if(!loaded)return;
     if(live){
-      if(admin||modal||celebration||liveClaiming.current||!live.snapshot.semester)return;
+      if(!holidayChecked||holiday||admin||modal||celebration||liveClaiming.current||!live.snapshot.semester)return;
       liveClaiming.current=true;
       live.claimAchievement().then(earned=>{if(earned)setCelebration(earned)}).catch(()=>{}).finally(()=>{liveClaiming.current=false});
       return;
@@ -73,7 +84,7 @@ export default function Page({live}:{live?:LiveAdapter}){
     try{localStorage.setItem(storageKey,JSON.stringify({entries,settings,name,achievementJournal:claim.journal}))}catch{}
     setAchievementJournal(claim.journal);
     setCelebration(claim.achievement);
-  },[loaded,gardenScope,total,achievementJournal,admin,modal,loggedOut,celebration,entries,settings,name]);
+  },[loaded,gardenScope,total,achievementJournal,admin,modal,loggedOut,celebration,entries,settings,name,holiday,holidayChecked]);
   const recentDates=Array.from({length:7},(_,i)=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10)});
   const missingDates=(student:string)=>recentDates.filter(date=>dayStatus(date,activeEntries,student,settings)==='missing');
   const missing=students.filter(s=>totalFor(activeEntries,s.id)<100&&missingDates(s.id).length>0);
@@ -132,6 +143,7 @@ export default function Page({live}:{live?:LiveAdapter}){
   </>}
   <footer className="page-footer"><span><GraduationCap size={15}/>Northwest University<span className="footer-divider">|</span>School of Education</span><span>Made for your next chapter.<Leaf size={13}/></span></footer></main>
   {toast&&!celebration&&<div role="status" className="toast"><CheckCircle2 size={24}/><span>{toast}</span><button aria-label="Dismiss notification" onClick={()=>setToast('')}><X size={18}/></button></div>}
+  {holiday&&!admin&&!modal&&!celebration&&<HolidayGreeting holiday={holiday} onDismiss={dismissHoliday}/>}
   {celebration&&!admin&&<AchievementModal key={gardenScope+celebration.hours} achievement={celebration} onDismiss={()=>setCelebration(null)} onVisit={()=>{navigate('Achievements');setCelebration(null)}}/>}
   {modal&&<div className="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)setModal(false)}}><section ref={modalRef} className="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close icon-button" aria-label="Close" onClick={()=>setModal(false)}><X/></button><span className="eyebrow">A LITTLE TIME. A LASTING DIFFERENCE.</span><h2 id="modal-title">{editing?'Correct an experience':'What did you do today?'}</h2><p>{editing?(live?'Your correction and reason are recorded in the database audit history.':'Changes and reasons are recorded in the local audit history.'):'Log your hours and watch your journey grow.'}</p><form onSubmit={log}><label className="full">Experience date<input autoFocus type="date" name="date" defaultValue={editing?.date||entryDate||today()} min={settings.start||undefined} max={settings.end&&settings.end<today()?settings.end:today()} required/></label><label>Clock-in<input type="time" name="start" defaultValue={editing?.start||''} required/></label><label>Clock-out<input type="time" name="end" defaultValue={editing?.end||''} required/></label><label className="full">What were you working on?<span>Required</span><textarea required name="description" defaultValue={editing?.description} placeholder="Classroom observations, lesson planning, little breakthroughs…" maxLength={2000}/></label><label className="full">Additional comments<span>Optional</span><textarea name="comments" defaultValue={editing?.comments} maxLength={2000}/></label>{editing&&<label className="full">Reason for correction<input name="reason" required/></label>}{error&&<p className="error full" role="alert">{error}</p>}<div className="modal-actions full"><button type="button" className="secondary" onClick={()=>setModal(false)}>Cancel</button><button className="primary" type="submit" disabled={saving}><Check size={17}/>{saving?'Saving…':editing?'Save correction':'Save my hours'}</button></div></form><small className="demo-note">{live?'Your experience is saved securely to your account.':'Fictional demo · Records are saved to this browser only.'}</small></section></div>}
   </div>

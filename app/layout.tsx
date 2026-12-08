@@ -7,6 +7,7 @@ import './glass-garden.css';
 import './garden-enhancements.css';
 import './final-refinements.css';
 import './reminders.css';
+import './holidays.css';
 import './visual-polish.css';
 import Script from 'next/script';
 import {themeBootstrap} from '../src/theme';

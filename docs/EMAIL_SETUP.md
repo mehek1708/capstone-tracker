@@ -1,5 +1,14 @@
 # Reminder email setup
 
+## Requested schedule — December 8, 2026
+
+Heather’s requested cutoff is 8:05 p.m. America/Los_Angeles, Monday–Friday. Spring 2027 preferences have been saved with January 18, February 15, March 8–12, March 25 and March 26 excluded, preserving other exclusions and the semester activation flag. These are the traditional undergraduate holidays/no-class days in the [official catalog, page 15](https://eagle.northwestu.edu/departments/registrar/files/2026/12/2026-2027-Undergraduate-Academic-Catalog.pdf#page=15). Future terms require their published calendars; dates are not inferred.
+
+Students see a small holiday message on these dates, once dismissed per account/date in this browser. Messages use original wording, support Escape/close, and wait for other dialogs. Logging remains available on holidays.
+
+This does not activate delivery: the local sender is still the Resend test domain and no scheduler secret is configured. Verify a sending domain, configure production credentials, confirm an authorized inbox self-test and end-to-end acceptance, then activate the worker and check its recorded runs.
+
+
 The reminder workflow is implemented; scheduled student delivery is **not activated**. An administrator self-test has reached the configured inbox. Local demo students and browser-only hours never supply recipients to the mail worker.
 
 ## 1. Create the accounts

@@ -23,6 +23,7 @@ Tracking field experience involves more than adding up hours. Students need to r
 - See calculated hours, progress toward the 100-hour goal and a personal experience journal.
 - Use Calendar to review a day or add a missed past experience within the semester.
 - Unlock flower milestones at 25, 50, 75 and 100 hours.
+- See dismissible seasonal messages on reviewed Spring 2027 academic holidays and breaks.
 - Use password recovery and a live password-requirements checklist.
 
 ### For administrators

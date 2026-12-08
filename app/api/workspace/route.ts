@@ -31,7 +31,7 @@ export async function GET(request:Request){
   let audit:any[]=[];if(admin&&semester){const result=await db.from('correction_audit').select('id,entry_id,changed_at,reason,old_record,new_record').eq('new_record->>semester_id',semester.id).order('changed_at',{ascending:false}).limit(200);if(result.error)throw result.error;audit=result.data||[]}
   return json({userId:user.id,role,email:user.email,profile,semesters:allowed,semester,students:profiles.filter(p=>enrolled.has(p.id)).map(student),availableStudents:admin?profiles.map(student):[],
    entries:records.map(e=>({id:e.id,student:e.student_id,date:e.day,start:e.clock_in.slice(0,5),end:e.clock_out.slice(0,5),description:e.description,comments:e.comments||''})),
-   settings:{semester:semester?.name||'No semester assigned',start:semester?.starts||'',end:semester?.ends||'',time:(settings?.reminder_time||'18:00').slice(0,5),days:settings?.expected_days||[1,2,3,4,5],holidays:(settings?.holidays||[]).join(', '),enabled:settings?.enabled||false,report:settings?.report_mode||'dashboard'},registrationOpen,audit});
+   settings:{semester:semester?.name||'No semester assigned',start:semester?.starts||'',end:semester?.ends||'',time:(settings?.reminder_time||'20:05').slice(0,5),days:settings?.expected_days||[1,2,3,4,5],holidays:(settings?.holidays||[]).join(', '),enabled:settings?.enabled||false,report:settings?.report_mode||'dashboard'},registrationOpen,audit});
  }catch(error){return json({error:publicDatabaseError(error)},503)}
 }
 export async function POST(request:Request){
