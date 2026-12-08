@@ -2,6 +2,8 @@
 
 **Less paperwork. A clearer path to 100 hours.**
 
+**Live platform:** [Open Capstone](https://capstone-tracker-sigma.vercel.app) · [Administrator sign-in](https://capstone-tracker-sigma.vercel.app/admin/sign-in)
+
 Capstone is a full-stack web application built by **Mahek Patel** for the School of Education at Northwest University. It gives students a simple way to record field experiences and gives administrators one place to organize semesters, review progress and export records.
 
 The interface pairs a lavender, mint and navy palette with a glass-flower achievement garden: a visual reminder that each experience contributes to growth.
