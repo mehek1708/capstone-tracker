@@ -1,3 +1,4 @@
+import {gmailConfiguration} from './gmail-config.mjs';
 export function pacificClock(now=new Date()){
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(v=>[v.type,v.value]));
   const date=`${p.year}-${p.month}-${p.day}`;
@@ -29,10 +30,12 @@ export function reportMessage({from,to,count,total,url,period}){
     html:emailPage({heading:'A little progress. A lasting impact.',body:`<p style="font-size:14px;line-height:1.8;color:#58677F">${escape(period)}</p><p style="font-size:23px">${escape(count)} submissions · ${escape(total)} hours</p><p style="font-size:14px;line-height:1.8;color:#58677F">Sign in to review individual records. Student names, IDs, descriptions and comments are kept out of this summary.</p>`,button:'Review your dashboard',url})};
 }
 export function mailReadiness(env){
-  const required=['NEXT_PUBLIC_SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','RESEND_API_KEY','EMAIL_FROM','APP_URL'];
+  const provider=env.EMAIL_PROVIDER||'resend';
+  const required=['NEXT_PUBLIC_SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','EMAIL_FROM','APP_URL',...(provider==='gmail'?['GMAIL_USER','GMAIL_APP_PASSWORD']:['RESEND_API_KEY'])];
   const missing=required.filter(k=>!env[k]);
+  const providerValid=['gmail','resend'].includes(provider)&&(provider!=='gmail'||gmailConfiguration(env).valid);
   let urlValid=false;try{const u=new URL(env.APP_URL);urlValid=u.protocol==='https:'||(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname))}catch{}
-  return {mode:['test','live'].includes(env.EMAIL_DELIVERY_MODE)?env.EMAIL_DELIVERY_MODE:'off',missing,urlValid,ready:!missing.length&&urlValid};
+  return {provider,providerValid,mode:['test','live'].includes(env.EMAIL_DELIVERY_MODE)?env.EMAIL_DELIVERY_MODE:'off',missing,urlValid,ready:!missing.length&&urlValid&&providerValid};
 }
 // Uses a durable database lease plus the provider's idempotency key. A changed template
 // cannot change a retried payload: the first payload is returned from the outbox.
@@ -40,10 +43,17 @@ export async function deliverEmail({key,payload,kind,store,provider,eligible=asy
   const claim=await store.claim(key,payload,kind);
   if(!claim)return {status:'skipped'};
   if(!await eligible()){await store.finish(claim,'cancelled',null,null);return {status:'cancelled'}}
+  const noRetry=provider.idempotent===false;
+  // The existing SQL claim function refuses needs_review rows, even after a crash
+  // or expired lease. Keep the lease token so a successful attempt can finish.
+  if(noRetry)await store.reserveWithoutRetry(claim);
   let result;
-  try{result=await provider(claim.payload,key)}catch(error){await store.finish(claim,'pending',null,error.code||'provider_unavailable');return {status:'retry'}}
-  // If recording acceptance fails, retain the lease and immutable payload. The next
-  // safe retry receives the same provider response without sending another message.
+  try{result=await provider(claim.payload,key)}catch(error){
+    if(noRetry)return {status:'review'};
+    await store.finish(claim,'pending',null,error.code||'provider_unavailable');return {status:'retry'};
+  }
+  // Resend retries retain provider idempotency. Gmail remains needs_review if
+  // acceptance cannot be recorded, so another worker cannot duplicate the send.
   await store.finish(claim,'sent',result.id,null);
   return {status:'accepted',id:result.id};
 }

@@ -1,3 +1,9 @@
+## Authentication redirect repair — December 9, 2026
+
+Heather reported that her invitation opened localhost. The owner dashboard confirmed Site URL was `http://localhost:3000/auth/reset` with no redirect allowlist. It is now saved as `https://capstone-tracker-sigma.vercel.app/auth/reset` so dashboard-issued invitations reach the existing password-setup screen. The allowlist now contains the production `/auth/reset` and `/auth/callback` URLs, plus query-string variants (`?**`) for administrator and semester parameters. No localhost URL remains in this production configuration.
+
+Heather’s Auth account exists, is not yet email-confirmed, and has supervisor membership. The deployed password-setup page returns HTTP 200. A new setup email requires the owner’s explicit send authorization; do not assume an old invitation has been replaced or inbox delivery confirmed. Never open a recipient’s private verification link on their behalf.
+
 ## Self-enrollment release — December 7, 2026
 
 Owner reported migration 008 applied. A read-only public RPC probe confirmed the new function exists and denies anonymous execution. The connected database registration gate is open. Student verification and self-enrollment are enabled in the application update; no student was enrolled or emailed by these deployment checks. Full signup/email delivery and cross-device acceptance still require a consenting university tester. Heather's administrator invitation and SMTP configuration remain separate outstanding setup items.

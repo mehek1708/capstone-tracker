@@ -99,6 +99,16 @@ test('live workspace migration and PostgreSQL authorization',async t=>{
   await as(5);assert.equal((await db.query('select public.is_supervisor() as supervisor')).rows[0].supervisor,false);
   await db.exec('reset role');await assert.rejects(db.query(`insert into auth.users(id,email,raw_user_meta_data) values($1,'wrong@example.org',$2)`,[id(6),{...details,student_id:'TEST-WRONG'}]),/email domain is not allowed/);
  });
+ await t.test('SMTP review reservation blocks expired-lease reclaims and can record successful acceptance',async()=>{
+  await as(null,'service_role');
+  const first=(await db.query("select public.claim_email_delivery('smtp-test','{\"to\":[\"admin@example.org\"]}'::jsonb,'test') as claim")).rows[0].claim;
+  const reserved=await db.query("update public.email_deliveries set status='needs_review',last_error='smtp_attempt_reserved' where id=$1 and lease_token=$2 and status='sending' returning id",[first.id,first.lease_token]);assert.equal(reserved.rows.length,1);
+  await db.query("update public.email_deliveries set lease_until=now()-interval '1 minute' where id=$1",[first.id]);
+  assert.equal((await db.query("select public.claim_email_delivery('smtp-test','{}'::jsonb,'test') as claim")).rows[0].claim,null);
+  assert.equal((await db.query("select public.finish_email_delivery($1,$2,'sent','smtp-message',null) as saved",[first.id,first.lease_token])).rows[0].saved,true);
+  assert.equal((await db.query('select status from public.email_deliveries where id=$1',[first.id])).rows[0].status,'sent');
+  await as(2);await assert.rejects(db.query("update public.email_deliveries set status='pending'"),/permission denied/);
+ });
  await t.test('unverified accounts cannot insert hours even if an enrollment exists',async()=>{
   await db.exec('reset role');await db.query('insert into public.enrollments(student_id,semester_id) values($1,$2)',[id(4),id(10)]);
   await as(4);await assert.rejects(db.query(`insert into public.entries(student_id,semester_id,day,clock_in,clock_out,description) values($1,$2,'2020-01-10','08:00','12:00','Not verified')`,[id(4),id(10)]),/row-level security/);

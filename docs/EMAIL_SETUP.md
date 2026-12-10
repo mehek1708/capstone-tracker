@@ -1,12 +1,25 @@
 # Reminder email setup
 
+## Gmail sender — December 10, 2026
+
+The sender is `Capstone Tracker <trackercapstone@gmail.com>`. Gmail SMTP support uses Nodemailer over authenticated TLS to smtp.gmail.com:465. Choose `EMAIL_PROVIDER=gmail`, `GMAIL_USER=trackercapstone@gmail.com`, and a secret `GMAIL_APP_PASSWORD` with the Google-generated app password (display spaces are normalized). `EMAIL_FROM` must match the authenticated Gmail mailbox. Never use the normal Google password or expose the app password in client code, Git, chat or screenshots.
+
+Production setup is staged in `EMAIL_DELIVERY_MODE=test` with `LIVE_HOURS_WORKSPACE_READY=false`. The owner must enter the app password directly in Vercel’s Production environment, using Secret/Sensitive storage, then redeploy. An authenticated administrator can use Send a test to my inbox; it cannot accept a recipient supplied by the request. Confirm actual inbox receipt before live activation. Sender credentials do not create a scheduler.
+
+Unlike Resend, Gmail SMTP does not provide idempotency keys. Before contacting Gmail, the outbox atomically marks a claimed delivery `needs_review` and retains its lease token. Successful provider acceptance is then recorded as `sent`. A crash, timeout or failed acceptance write leaves it in `needs_review`; another worker cannot resend it automatically. Review the Gmail Sent folder and protected delivery history before taking manual action. This favors avoiding duplicate reminders over automatically retrying uncertain SMTP attempts.
+
+No new SQL migration is required for Gmail: migration 004 already makes the claim function skip `needs_review`, and migration 005 grants the service role the required access. The reminder eligibility rules, per-student/date deduplication and holiday exclusions remain unchanged. The Gmail account does not automatically change the separate Supabase authentication-email sender.
+
+The older Resend-specific setup below remains an alternative. Gmail does not require a purchased domain or RESEND_API_KEY.
+
+
 ## Requested schedule — December 8, 2026
 
 Heather’s requested cutoff is 8:05 p.m. America/Los_Angeles, Monday–Friday. Spring 2027 preferences have been saved with January 18, February 15, March 8–12, March 25 and March 26 excluded, preserving other exclusions and the semester activation flag. These are the traditional undergraduate holidays/no-class days in the [official catalog, page 15](https://eagle.northwestu.edu/departments/registrar/files/2026/12/2026-2027-Undergraduate-Academic-Catalog.pdf#page=15). Future terms require their published calendars; dates are not inferred.
 
 Students see a small holiday message on these dates, once dismissed per account/date in this browser. Messages use original wording, support Escape/close, and wait for other dialogs. Logging remains available on holidays.
 
-This does not activate delivery: the local sender is still the Resend test domain and no scheduler secret is configured. Verify a sending domain, configure production credentials, confirm an authorized inbox self-test and end-to-end acceptance, then activate the worker and check its recorded runs.
+This does not activate delivery. The original Resend test sender is being replaced with Gmail; the app password, verified inbox test and scheduler still need completion. Verify a sending domain, configure production credentials, confirm an authorized inbox self-test and end-to-end acceptance, then activate the worker and check its recorded runs.
 
 
 The reminder workflow is implemented; scheduled student delivery is **not activated**. An administrator self-test has reached the configured inbox. Local demo students and browser-only hours never supply recipients to the mail worker.

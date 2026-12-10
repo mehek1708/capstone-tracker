@@ -1,5 +1,7 @@
 import {mailReadiness} from '../src/reminders.mjs';
 const status=mailReadiness(process.env);
+console.log(`Email provider: ${status.provider}`);
+console.log(`Provider configuration valid: ${status.providerValid?'yes':'no'}`);
 console.log(`Email mode: ${status.mode}`);
 for(const name of status.missing)console.log(`Missing: ${name}`);
 console.log(`Application URL valid: ${status.urlValid?'yes':'no'}`);

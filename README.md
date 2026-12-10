@@ -51,7 +51,7 @@ Light, dark and system themes; responsive layouts; keyboard-accessible interacti
 | Spreadsheet exports | ExcelJS |
 | Interface icons | Lucide React |
 | Hosting | Vercel |
-| Optional email worker | Resend with a protected scheduled endpoint |
+| Optional email worker | Gmail SMTP or Resend with a protected scheduled endpoint |
 | Tests | Node.js test runner and PGlite for isolated database checks |
 
 ## Architecture
@@ -98,7 +98,7 @@ Tests cover domain validation, password rules, verification handling, semester l
 
 ## Email delivery and scope
 
-The code includes administrator email settings and a scheduled reminder/report worker. **Automated email delivery is disabled by default** and requires separate sender, server-secret and scheduler setup. Immediate submission-triggered reports are not implemented. Do not describe reminders as active merely because the settings page is available.
+The code includes administrator email settings and a scheduled reminder/report worker, with Gmail SMTP and Resend sender options. **Automated email delivery is disabled by default** and requires separate sender, server-secret and scheduler setup. Immediate submission-triggered reports are not implemented. Do not describe reminders as active merely because the settings page is available.
 
 The current application serves a single school cohort. It is not a multi-institution SaaS platform. Connecting a GitHub repository or cloning the code does not copy or expose the production database.
 
