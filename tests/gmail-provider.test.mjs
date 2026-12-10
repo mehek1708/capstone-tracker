@@ -45,3 +45,9 @@ test('SMTP checks current eligibility before reserving or contacting Gmail',asyn
  const store=smtpOutbox();let sent=0;const provider=Object.assign(async()=>{sent++;return {id:'unused'}},{idempotent:false});
  assert.equal((await deliverEmail({key:'one',payload:{},kind:'reminder',store,provider,eligible:async()=>false})).status,'cancelled');assert.equal(sent,0);assert.equal(store.status,'cancelled');
 });
+
+test('connection verification authenticates without sending and closes the connection',async()=>{
+ let verified=0,sent=0,closed=false;
+ const provider=createGmailProvider(configured(),()=>({verify:async()=>{verified++},sendMail:async()=>{sent++},close:()=>{closed=true}}));
+ assert.equal(await provider.verify(),true);assert.equal(verified,1);assert.equal(sent,0);assert.equal(closed,true);
+});

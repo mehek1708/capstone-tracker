@@ -13,6 +13,7 @@ export async function sendWithResend(payload:any,key:string){
   const data=await response.json();if(typeof data.id!=='string')throw Error('Email provider response was incomplete');return {id:data.id};
 }
 export function mailProvider(){return process.env.EMAIL_PROVIDER==='gmail'?createGmailProvider(process.env):sendWithResend}
+export async function verifyMailConnection(){if(process.env.EMAIL_PROVIDER!=='gmail')throw Error('Gmail provider required');return createGmailProvider(process.env).verify()}
 export async function requireSupervisor(request:Request){
   const auth=request.headers.get('authorization');const env=process.env;
   if(!auth?.startsWith('Bearer '))return {error:'Please sign in as an administrator.',status:401} as const;

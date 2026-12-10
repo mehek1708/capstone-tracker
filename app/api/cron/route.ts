@@ -1,6 +1,6 @@
 import {timingSafeEqual} from 'node:crypto';
 import {deliverEmail,pacificClock,mailReadiness,reminderMessage,reportMessage} from '../../../src/reminders.mjs';
-import {mailDatabase,deliveryStore,mailProvider} from '../../../src/mail-server';
+import {mailDatabase,deliveryStore,mailProvider,verifyMailConnection} from '../../../src/mail-server';
 export const runtime='nodejs';
 export const maxDuration=60;
 export const dynamic='force-dynamic';
@@ -9,6 +9,11 @@ export async function GET(request:Request){
   if(!secret||Buffer.byteLength(header)!==Buffer.byteLength(`Bearer ${secret}`)||!timingSafeEqual(Buffer.from(header),Buffer.from(`Bearer ${secret}`)))return Response.json({error:'Unauthorized'},{status:401});
   const ready=mailReadiness(process.env);
   if(!ready.ready)return Response.json({error:'Email services are not configured.'},{status:503});
+  // Protected setup check: authenticates to SMTP and reads database connectivity,
+  // but never claims an outbox record or sends a message.
+  if(new URL(request.url).searchParams.get('check')==='connection'){
+    try{await verifyMailConnection();const probe=await mailDatabase().from('semesters').select('id').limit(1);if(probe.error)throw Error();return Response.json({connected:true,provider:'gmail',mode:ready.mode,studentDeliveryActive:ready.mode==='live'&&process.env.LIVE_HOURS_WORKSPACE_READY==='true'},{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({connected:false,error:'Check Gmail credentials and server database configuration.'},{status:503,headers:{'Cache-Control':'no-store'}})}
+  }
   if(ready.mode!=='live')return Response.json({sent:0,status:'paused',reason:'Student reminder delivery is not in live mode.'});
   if(process.env.LIVE_HOURS_WORKSPACE_READY!=='true')return Response.json({error:'Connect and verify the live hours workspace before enabling reminders.'},{status:503});
   const start=Date.now();const clock=pacificClock();const db=mailDatabase(),store=deliveryStore(db);const counts={accepted:0,skipped:0,cancelled:0,retry:0,review:0};let runId:string|undefined;
