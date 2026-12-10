@@ -4,7 +4,7 @@
 
 The sender is `Capstone Tracker <trackercapstone@gmail.com>`. Gmail SMTP support uses Nodemailer over authenticated TLS to smtp.gmail.com:465. Choose `EMAIL_PROVIDER=gmail`, `GMAIL_USER=trackercapstone@gmail.com`, and a secret `GMAIL_APP_PASSWORD` with the Google-generated app password (display spaces are normalized). `EMAIL_FROM` must match the authenticated Gmail mailbox. Never use the normal Google password or expose the app password in client code, Git, chat or screenshots.
 
-Production setup is staged in `EMAIL_DELIVERY_MODE=test` with `LIVE_HOURS_WORKSPACE_READY=false`. The owner must enter the app password directly in Vercel’s Production environment, using Secret/Sensitive storage, then redeploy. An authenticated administrator can use Send a test to my inbox; it cannot accept a recipient supplied by the request. Confirm actual inbox receipt before live activation. Sender credentials do not create a scheduler. The owner-only `/api/cron?check=connection` check requires the scheduler bearer secret; it authenticates to Gmail and checks database access without sending email or creating delivery records.
+The owner entered the app password directly in Vercel Production and confirmed actual receipt of the administrator self-test. Production is now deployed with `EMAIL_DELIVERY_MODE=live` and `LIVE_HOURS_WORKSPACE_READY=true`. The Spring 2027 schedule is enabled. Supabase shows the `capstone-reminders` job active at `*/5 * * * *`; automatic execution completed successfully at 00:30 Pacific on December 10, with zero messages due before the semester starts. New installations must first use test mode and confirm inbox receipt. An authenticated administrator can use Send a test to my inbox; it cannot accept a recipient supplied by the request. Sender credentials alone do not create a scheduler. The owner-only `/api/cron?check=connection` check requires the scheduler bearer secret; it authenticates to Gmail and checks database access without sending email or creating delivery records.
 
 Unlike Resend, Gmail SMTP does not provide idempotency keys. Before contacting Gmail, the outbox atomically marks a claimed delivery `needs_review` and retains its lease token. Successful provider acceptance is then recorded as `sent`. A crash, timeout or failed acceptance write leaves it in `needs_review`; another worker cannot resend it automatically. Review the Gmail Sent folder and protected delivery history before taking manual action. This favors avoiding duplicate reminders over automatically retrying uncertain SMTP attempts.
 
@@ -19,10 +19,10 @@ Heather’s requested cutoff is 8:05 p.m. America/Los_Angeles, Monday–Friday. 
 
 Students see a small holiday message on these dates, once dismissed per account/date in this browser. Messages use original wording, support Escape/close, and wait for other dialogs. Logging remains available on holidays.
 
-This does not activate delivery. The original Resend test sender is being replaced with Gmail; the app password, verified inbox test and scheduler still need completion. Verify a sending domain, configure production credentials, confirm an authorized inbox self-test and end-to-end acceptance, then activate the worker and check its recorded runs.
+The original Resend test sender has been replaced by Gmail. The app password and verified inbox test are complete, and the approved Spring 2027 delivery settings are enabled. Verify a sending domain, configure production credentials, confirm an authorized inbox self-test and end-to-end acceptance, then activate the worker and check its recorded runs.
 
 
-The reminder workflow is implemented; scheduled student delivery is **not activated**. An administrator self-test has reached the configured inbox. Local demo students and browser-only hours never supply recipients to the mail worker.
+The reminder workflow is implemented; the configured deployment now uses Gmail with the approved Spring 2027 schedule enabled. Other installations default to delivery off. An administrator self-test has reached the configured inbox. Local demo students and browser-only hours never supply recipients to the mail worker.
 
 ## 1. Create the accounts
 

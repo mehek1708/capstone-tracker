@@ -1,3 +1,11 @@
+## Gmail reminder activation — December 10, 2026
+
+The owner created `trackercapstone@gmail.com`, enabled two-step verification, and entered its app password directly in Vercel Production as a secret. The administrator self-test was accepted by Gmail and the owner confirmed inbox receipt. The protected connection check verifies both SMTP authentication and server database access, without sending mail.
+
+Production now has `EMAIL_PROVIDER=gmail`, matching sender settings, server-only database credentials, a scheduler-only bearer secret, `EMAIL_DELIVERY_MODE=live` and `LIVE_HOURS_WORKSPACE_READY=true`. The deployed connection check confirms live mode. Spring 2027 reminders are enabled for 20:05 America/Los_Angeles, Monday–Friday, preserving the nine reviewed holidays/break days. The owner installed the Supabase Vault/pg_cron/pg_net scheduler and supplied its active-job result. The first automatic worker run was verified at 2026-12-10 08:30:00 UTC (00:30 Pacific): complete, accepted=0, retry=0, review=0. No manual worker invocation was used for this verification. Zero emails were expected because Spring 2027 starts January 11.
+
+Gmail SMTP uses a durable no-retry reservation: ambiguous delivery or failed acceptance recording stays needs_review rather than risking an automatic duplicate. Recent attempt status is visible to administrators. No Gmail app password is saved in source control or supplied to students. The scheduler setup file contains a separate private scheduling secret and must remain outside Git.
+
 ## Authentication redirect repair — December 9, 2026
 
 Heather reported that her invitation opened localhost. The owner dashboard confirmed Site URL was `http://localhost:3000/auth/reset` with no redirect allowlist. It is now saved as `https://capstone-tracker-sigma.vercel.app/auth/reset` so dashboard-issued invitations reach the existing password-setup screen. The allowlist now contains the production `/auth/reset` and `/auth/callback` URLs, plus query-string variants (`?**`) for administrator and semester parameters. No localhost URL remains in this production configuration.
