@@ -60,69 +60,122 @@ My contributions covered the product and technical development lifecycle, includ
 - Preserve historical information across semesters.
 - Streamline institutional reporting.
 
+
 ## Student Workspace
 
-### 1. Registration and Account Management
+<table>
+<tr>
+<td width="35%" valign="top">
+<img src="images/student/User%20attachment.png" width="100%" alt="Registration">
+</td>
+<td width="65%" valign="top">
+<h3>1. Registration and Account Management</h3>
+<ul>
+<li>University email registration</li>
+<li>Email verification</li>
+<li>Semester-specific enrollment</li>
+<li>Password validation</li>
+</ul>
+Students create their accounts and join their assigned academic semester through a structured registration process.
+</td>
+</tr>
+</table>
 
-Students register using their university email address, verify their identity through email confirmation, and join their assigned semester.
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/student/Screenshot%202026-12-07%20at%209.53.39%E2%80%AFPM.png" width="100%" alt="Student Dashboard">
+</td>
+<td width="55%" valign="top">
+<h3>2. Personalized Dashboard</h3>
+<ul>
+<li>Completed experience hours</li>
+<li>Remaining required hours</li>
+<li>Weekly activity</li>
+<li>Semester progress</li>
+<li>Achievement milestones</li>
+</ul>
+</td>
+</tr>
+</table>
 
-The registration process includes password validation and course information.
+The dashboard provides students with a clear overview of their progress toward the 100-hour requirement.
 
-<img src="images/student/User%20attachment.png" width="550" alt="Student Registration">
+<table>
+<tr>
+<td width="35%" valign="top">
+<img src="images/student/Screenshot%202026-12-07%20at%209.54.39%E2%80%AFPM.png" width="100%" alt="Log Experience">
+</td>
+<td width="65%" valign="top">
+<h3>3. Experience Logging</h3>
+Students record their field experiences using a structured submission form.
+<ul>
+<li>Experience date</li>
+<li>Clock-in and clock-out times</li>
+<li>Activity description</li>
+<li>Optional additional comments</li>
+<li>Automatic hour calculation</li>
+</ul>
+</td>
+</tr>
+</table>
 
-### 2. Personalized Dashboard
+Input validation helps maintain consistent and accurate experience records.
 
-Students can monitor:
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/student/Screenshot%202026-12-07%20at%209.55.14%E2%80%AFPM.png" width="100%" alt="Experience Journal">
+</td>
+<td width="55%" valign="top">
+<h3>4. Experience Journal</h3>
+Review submitted experiences, recorded hours, activity descriptions, and submission statuses within a centralized personal workspace.
+</td>
+</tr>
+</table>
 
-- Completed experience hours
-- Remaining required hours
-- Weekly activity
-- Semester progress
-- Upcoming achievement milestones
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/student/Screenshot%202026-12-07%20at%209.56.04%E2%80%AFPM.png" width="100%" alt="Student Calendar">
+</td>
+<td width="55%" valign="top">
+<h3>5. Calendar and Daily Records</h3>
+An integrated academic calendar provides date-specific access to experience records and helps identify missing submissions.
+</td>
+</tr>
+</table>
 
-![Student Dashboard](images/student/Screenshot%202026-12-07%20at%209.53.39%E2%80%AFPM.png)
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/student/Screenshot%202026-12-07%20at%209.56.43%E2%80%AFPM.png" width="100%" alt="Daily Journal">
+</td>
+<td width="55%" valign="top">
+<h3>Daily Experience View</h3>
+Students can review individual daily activities, recorded hours, and submission statuses directly from the calendar.
+</td>
+</tr>
+</table>
 
-### 3. Experience Logging
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/student/Screenshot%202026-12-07%20at%209.57.06%E2%80%AFPM.png" width="100%" alt="Achievements">
+</td>
+<td width="55%" valign="top">
+<h3>6. Achievement System</h3>
+<ul>
+<li>25 Hours — The Beginning</li>
+<li>50 Hours — Growing</li>
+<li>75 Hours — Blossoming</li>
+<li>100 Hours — In Full Bloom</li>
+</ul>
+</td>
+</tr>
+</table>
 
-Students record their field experiences through a structured submission form containing:
-
-- Experience date
-- Clock-in and clock-out times
-- Required activity description
-- Optional additional comments
-
-The application calculates experience hours and validates submitted records.
-
-<img src="images/student/Screenshot%202026-12-07%20at%209.54.39%E2%80%AFPM.png" width="500" alt="Experience Logging">
-
-### 4. Experience Journal
-
-Students can review their submitted experiences, recorded hours, and submission statuses within their personal workspace.
-
-![Experience Journal](images/student/Screenshot%202026-12-07%20at%209.55.14%E2%80%AFPM.png)
-
-### 5. Calendar and Daily Records
-
-An integrated calendar provides date-specific access to submitted experiences and helps students identify missing entries.
-
-![Student Calendar](images/student/Screenshot%202026-12-07%20at%209.56.04%E2%80%AFPM.png)
-
-![Daily Experience Journal](images/student/Screenshot%202026-12-07%20at%209.56.43%E2%80%AFPM.png)
-
-### 6. Achievement System
-
-A flower-based achievement system encourages consistent participation through progressive milestones.
-
-| Milestone | Achievement |
-|---|---|
-| 25 Hours | The Beginning |
-| 50 Hours | Growing |
-| 75 Hours | Blossoming |
-| 100 Hours | In Full Bloom |
-
-The visual progression was designed to make an academic requirement feel more encouraging and personally meaningful.
-
-![Achievement Garden](images/student/Screenshot%202026-12-07%20at%209.57.06%E2%80%AFPM.png)
+The flower-based achievement system was designed to encourage consistent participation through meaningful visual milestones.
 
 ### 7. Profile Management
 
@@ -132,47 +185,59 @@ Students can update permitted personal information while institution-controlled 
 
 ### 1. Student Records Management
 
-Administrators can review individual student progress, search records, filter by course, and access submitted experiences.
+Administrators can review student progress, search records, filter by course, and access individual experience submissions.
 
-Student information is organized by semester to support historical record management.
+Records remain associated with their original academic semester.
 
-### 2. Semester Management
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/admin/User%20attachment2.png" width="100%" alt="Semester Management">
+</td>
+<td width="55%" valign="top">
+<h3>2. Semester Management</h3>
+<ul>
+<li>Semester configuration</li>
+<li>Course names and numbers</li>
+<li>Academic start and end dates</li>
+<li>Semester-specific registration</li>
+<li>Historical record preservation</li>
+</ul>
+</td>
+</tr>
+</table>
 
-Administrators can configure:
+Course details are protected from changes that could compromise historical records.
 
-- Semester names
-- Course numbers and names
-- Academic start and end dates
-- Semester-specific registration links
-
-Course details are protected from changes that could compromise existing historical records.
-
-![Semester Management](images/admin/User%20attachment2.png)
-
-### 3. Registration Control
-
-Administrators can enable or disable new student registrations.
-
-Verified university students can join the semester associated with their registration link.
-
-![Registration Control](images/admin/User%20attachment3.png)
+<table>
+<tr>
+<td width="45%" valign="top">
+<img src="images/admin/User%20attachment3.png" width="100%" alt="Registration Control">
+</td>
+<td width="55%" valign="top">
+<h3>3. Registration Control</h3>
+Administrators can enable or disable student registration and manage semester-specific enrollment through verified university email accounts.
+</td>
+</tr>
+</table>
 
 ### 4. Missing Submissions and Corrections
 
-The administrator workspace supports identification of missing experiences and review of submitted records.
-
-Corrections require a documented reason and preserve a history of changes.
+- Identification of missing daily experiences
+- Individual student record review
+- Documented administrative corrections
+- Preservation of correction history
 
 ### 5. Excel Reporting
 
-Administrators can export structured Excel workbooks containing:
+Administrators can generate structured Excel workbooks containing:
 
 - Grouped student experience records
 - Individual student summaries
 - Completed and remaining hours
 - Raw submission data
 
-This functionality is designed to reduce manual spreadsheet preparation and support institutional review.
+This functionality is designed to reduce manual spreadsheet preparation and support institutional reporting.
 
 ## Automated Reminder System
 
