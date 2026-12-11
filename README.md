@@ -6,8 +6,9 @@ A full-stack field experience management platform developed for the School of Ed
 
 [Live Application](https://capstone-tracker-sigma.vercel.app/sign-in)
 
-![Student Dashboard](images/student/Screenshot%202026-12-07%20at%209.53.39%E2%80%AFPM.png)
-
+<p align="center">
+<img src="images/student/Screenshot%202026-12-07%20at%209.53.39%E2%80%AFPM.png" width="75%" alt="Capstone Dashboard">
+</p>
 ## Project at a Glance
 
 | Category | Details |
