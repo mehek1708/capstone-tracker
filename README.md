@@ -1,4 +1,4 @@
-# Capstone — Field Experience Tracker
+# *Capstone — Field Experience Tracker*
 
 **Less paperwork. A clearer path to 100 hours.**
 
