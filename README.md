@@ -1,92 +1,303 @@
-# Capstone · Field Experience Tracker
+# Capstone — Field Experience Tracker
 
 **Less paperwork. A clearer path to 100 hours.**
 
-**Live platform:** [Open Capstone](https://capstone-tracker-sigma.vercel.app) · [Administrator sign-in](https://capstone-tracker-sigma.vercel.app/admin/sign-in)
+A full-stack field experience management platform developed for the School of Education at Northwest University, designed to simplify student experience tracking, administrative oversight, and institutional reporting.
 
-Capstone is a full-stack web application built by **Mahek Patel** for the School of Education at Northwest University. It gives students a simple way to record field experiences and gives administrators one place to organize semesters, review progress and export records.
+[Live Application](https://capstone-tracker-sigma.vercel.app/sign-in)
 
-The interface pairs a lavender, mint and navy palette with a glass-flower achievement garden: a visual reminder that each experience contributes to growth.
+![Student Dashboard](images/student/Screenshot%202026-12-07%20at%209.53.39%E2%80%AFPM.png)
 
-## Why I built it
+## Project at a Glance
 
-Tracking field experience involves more than adding up hours. Students need to remember dates and times, administrators need consistent records, and each new semester needs a clean start without losing historical data. Capstone brings those workflows into separate student and administrator workspaces.
+| Category | Details |
+|---|---|
+| Organization | Northwest University |
+| Department | School of Education |
+| Project Type | Full-Stack Institutional Application |
+| Target Users | Students and Administrators |
+| Completion Goal | 100 Field Experience Hours |
+| Initial Semester | Spring 2027 |
+| Deployment | Vercel |
+| Project Focus | Product Development, Technical Delivery, Solution Design and Workflow Automation |
 
-## What it does
+## Problem Statement
 
-### For students
+Tracking student field experience involves managing individual submissions, calculating hours, monitoring completion requirements, and preparing administrative reports.
 
-- Register with a university email and join through a semester-specific link.
-- Verify an email address and access a personal workspace.
-- Enter a course number and name during registration, reviewing any prefilled details.
-- Log an experience date, clock-in/out times, required work description and optional comments.
-- See calculated hours, progress toward the 100-hour goal and a personal experience journal.
-- Use Calendar to review a day or add a missed past experience within the semester.
-- Unlock flower milestones at 25, 50, 75 and 100 hours.
-- See dismissible seasonal messages on reviewed Spring 2027 academic holidays and breaks.
-- Use password recovery and a live password-requirements checklist.
+Without a centralized system, these workflows can introduce challenges such as:
 
-### For administrators
+- Inconsistent experience records
+- Manual hour calculations
+- Missed daily submissions
+- Limited visibility into student progress
+- Repetitive administrative follow-ups
+- Time-consuming report preparation
+- Difficulty maintaining historical semester records
 
-- Access a separate workspace through an owner-provisioned administrator account.
-- Create semesters with a name, course number/name and start/end dates.
-- Share the selected semester’s registration link; verified students join without individual approval.
-- Open or close new student registration through the registration control.
-- Switch between semesters while preserving historical records.
-- Search student records and review individual experiences and missing submissions.
-- Correct saved entries with a required reason and before/after audit history.
-- Export an Excel workbook with grouped records, a student summary and unmerged raw data.
+Capstone was developed to bring these workflows into a single digital platform.
 
-### Thoughtful details
+## My Role and Responsibilities
 
-Light, dark and system themes; responsive layouts; keyboard-accessible interactions; reduced-motion support; clear empty states; and restrained animations across both workspaces.
+My contributions covered the product and technical development lifecycle, including:
 
-## Built with
+- Product requirements and functional planning
+- Solution architecture and database design
+- Student and administrator workflow design
+- User interface and experience development
+- Frontend and backend implementation
+- Authentication and authorization
+- Automated reminder logic
+- Reporting and spreadsheet generation
+- Testing, deployment and technical documentation
 
-| Layer | Technology |
-| --- | --- |
-| Application | Next.js App Router, React, TypeScript |
-| Data and identity | Supabase PostgreSQL and Supabase Auth |
-| Authorization | PostgreSQL row-level security and trusted administrator membership |
-| Spreadsheet exports | ExcelJS |
-| Interface icons | Lucide React |
-| Hosting | Vercel |
-| Optional email worker | Gmail SMTP or Resend with a protected scheduled endpoint |
-| Tests | Node.js test runner and PGlite for isolated database checks |
+## Product Objectives
 
-## Architecture
+- Simplify daily experience logging for students.
+- Provide visibility into progress toward the 100-hour requirement.
+- Reduce repetitive administrative follow-ups.
+- Maintain consistent and reviewable student records.
+- Preserve historical information across semesters.
+- Streamline institutional reporting.
 
-Live users enter through `/sign-in`, `/register` or `/admin/sign-in`. Verified sessions open the role-specific workspace at `/account`. Administrator permissions come from the database’s `supervisors` table, rather than user-editable account metadata.
+## Student Workspace
 
-Live records are stored in Supabase. Browser-local fictional demo data is kept separate from real accounts. Database constraints validate experience dates, time ordering and overlapping entries. Administrator corrections use a controlled database function with a required reason and concurrency checks.
+### 1. Registration and Account Management
 
-## Run locally
+Students register using their university email address, verify their identity through email confirmation, and join their assigned semester.
 
-Requires **Node.js 20.9 or newer** and npm.
+The registration process includes password validation and course information.
 
-```bash
-npm ci
-cp .env.example .env.local
-npm run dev
+<img src="images/student/User%20attachment.png" width="550" alt="Student Registration">
+
+### 2. Personalized Dashboard
+
+Students can monitor:
+
+- Completed experience hours
+- Remaining required hours
+- Weekly activity
+- Semester progress
+- Upcoming achievement milestones
+
+![Student Dashboard](images/student/Screenshot%202026-12-07%20at%209.53.39%E2%80%AFPM.png)
+
+### 3. Experience Logging
+
+Students record their field experiences through a structured submission form containing:
+
+- Experience date
+- Clock-in and clock-out times
+- Required activity description
+- Optional additional comments
+
+The application calculates experience hours and validates submitted records.
+
+<img src="images/student/Screenshot%202026-12-07%20at%209.54.39%E2%80%AFPM.png" width="500" alt="Experience Logging">
+
+### 4. Experience Journal
+
+Students can review their submitted experiences, recorded hours, and submission statuses within their personal workspace.
+
+![Experience Journal](images/student/Screenshot%202026-12-07%20at%209.55.14%E2%80%AFPM.png)
+
+### 5. Calendar and Daily Records
+
+An integrated calendar provides date-specific access to submitted experiences and helps students identify missing entries.
+
+![Student Calendar](images/student/Screenshot%202026-12-07%20at%209.56.04%E2%80%AFPM.png)
+
+![Daily Experience Journal](images/student/Screenshot%202026-12-07%20at%209.56.43%E2%80%AFPM.png)
+
+### 6. Achievement System
+
+A flower-based achievement system encourages consistent participation through progressive milestones.
+
+| Milestone | Achievement |
+|---|---|
+| 25 Hours | The Beginning |
+| 50 Hours | Growing |
+| 75 Hours | Blossoming |
+| 100 Hours | In Full Bloom |
+
+The visual progression was designed to make an academic requirement feel more encouraging and personally meaningful.
+
+![Achievement Garden](images/student/Screenshot%202026-12-07%20at%209.57.06%E2%80%AFPM.png)
+
+### 7. Profile Management
+
+Students can update permitted personal information while institution-controlled enrollment details remain restricted.
+
+## Administrator Workspace
+
+### 1. Student Records Management
+
+Administrators can review individual student progress, search records, filter by course, and access submitted experiences.
+
+Student information is organized by semester to support historical record management.
+
+### 2. Semester Management
+
+Administrators can configure:
+
+- Semester names
+- Course numbers and names
+- Academic start and end dates
+- Semester-specific registration links
+
+Course details are protected from changes that could compromise existing historical records.
+
+![Semester Management](images/admin/User%20attachment2.png)
+
+### 3. Registration Control
+
+Administrators can enable or disable new student registrations.
+
+Verified university students can join the semester associated with their registration link.
+
+![Registration Control](images/admin/User%20attachment3.png)
+
+### 4. Missing Submissions and Corrections
+
+The administrator workspace supports identification of missing experiences and review of submitted records.
+
+Corrections require a documented reason and preserve a history of changes.
+
+### 5. Excel Reporting
+
+Administrators can export structured Excel workbooks containing:
+
+- Grouped student experience records
+- Individual student summaries
+- Completed and remaining hours
+- Raw submission data
+
+This functionality is designed to reduce manual spreadsheet preparation and support institutional review.
+
+## Automated Reminder System
+
+A scheduled email workflow was developed to encourage consistent experience logging without requiring administrators to manually contact every student.
+
+### Reminder Eligibility
+
+Reminders are configured to run after 8:05 PM Pacific Time on weekdays.
+
+Before sending a reminder, the system evaluates whether:
+
+- The date falls within the student's semester.
+- The day is an expected academic participation day.
+- The date is not a university holiday or scheduled break.
+- The student has not submitted an experience that day.
+- The student has not completed the 100-hour requirement.
+
+Only eligible students receive reminders.
+
+### Automation Workflow
+
+```mermaid
+flowchart TD
+    A[Scheduled Cloud Worker] --> B[Check Academic Calendar]
+    B --> C{Expected Participation Day?}
+    C -->|No| D[Skip Reminders]
+    C -->|Yes| E[Check Student Progress]
+    E --> F{100 Hours Completed?}
+    F -->|Yes| D
+    F -->|No| G{Experience Logged Today?}
+    G -->|Yes| D
+    G -->|No| H[Send Email Reminder]
 ```
 
-Open **http://127.0.0.1:3000**. Development includes a fictional design demo that can be explored without configuring live accounts. Do not enter real student records into the demo.
+Email delivery was configured using a dedicated Gmail account.
 
-For a fresh live database:
+Inbox delivery and an online scheduler run were successfully tested, allowing the workflow to operate independently of my local computer.
 
-1. Create your own Supabase project.
-2. Apply `supabase/schema.sql`, then migrations `002` through `008` in numerical order. On an existing database, review and apply only missing migrations; do not rerun the base schema.
-3. Set the Supabase connection values in `.env.local` using `.env.example` as the template.
-4. Configure email confirmation, trusted callback/reset URLs and password recovery for your own deployment.
-5. Enable both `ENABLE_LIVE_AUTH` and `NEXT_PUBLIC_ENABLE_LIVE_AUTH` after configuration and verification.
-6. Provision administrator accounts through the trusted project owner and add their Auth user IDs to `public.supervisors`.
-7. Create a semester, open registration and share its link.
+Spring 2027 scheduled reminders are planned to begin on January 11, 2027.
 
-The university domain is currently tailored to `northwestu.edu`. Adapting this project to another institution requires reviewing both application and database domain checks; changing an environment variable alone is not sufficient.
+## Solution Architecture
 
-Production hides the fictional demo by default. `NEXT_PUBLIC_ENABLE_DEMO=true` is for an explicitly labeled preview deployment, not a live student installation.
+```mermaid
+flowchart TD
+    A[Students] --> C[Next.js Application]
+    B[Administrators] --> C
+    C --> D[Supabase Authentication]
+    C --> E[Application Logic and API Routes]
+    E --> F[Role-Based Authorization]
+    F --> G[(PostgreSQL Database)]
+    E --> H[Excel Reporting]
+    I[Cloud Scheduler] --> J[Protected Reminder Worker]
+    J --> G
+    J --> K[Gmail Email Service]
+    K --> A
+```
 
-## Validation
+The application uses separate student and administrator experiences supported by a shared database and authentication layer.
+
+Database-level access policies and validation rules help maintain record integrity and restrict unauthorized access.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Next.js |
+| Application Framework | Next.js App Router |
+| Programming Language | TypeScript |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth |
+| Authorization | PostgreSQL Row-Level Security |
+| Email Delivery | Gmail SMTP, Nodemailer |
+| Reporting | ExcelJS |
+| Interface Icons | Lucide React |
+| Hosting | Vercel |
+| Testing | Node.js Test Runner, PGlite |
+| Version Control | Git and GitHub |
+
+## Architectural Decisions and Trade-offs
+
+| Design Decision | Benefit | Consideration |
+|---|---|---|
+| Next.js and TypeScript | Integrated full-stack development and type safety | Requires framework-specific maintenance |
+| Supabase | Managed authentication and relational data storage | Reliance on external infrastructure |
+| Database-level authorization | Stronger separation of student and administrator permissions | Requires careful policy testing |
+| Semester-based data organization | Preserves historical academic records | Adds complexity to enrollment and validation |
+| Conditional email reminders | Reduces unnecessary notifications | Requires accurate academic calendar configuration |
+| Excel reporting | Supports existing institutional reporting workflows | Export formatting must remain consistent |
+| Milestone-based achievements | Encourages student engagement | Effectiveness should be evaluated after adoption |
+| Cloud deployment | Supports access beyond a local computer | Requires monitoring and configuration management |
+
+## Security and Data Integrity
+
+The platform incorporates:
+
+- University email-domain validation
+- Email verification
+- Password requirements
+- Database-level access policies
+- Administrator-specific permissions
+- Experience date validation
+- Clock-in and clock-out validation
+- Overlapping experience prevention
+- Documented administrator corrections
+- Separation between fictional demo data and live records
+- Protected automation endpoints
+
+Sensitive configuration values are maintained separately from the public source code.
+
+## Testing and Validation
+
+Validation covers:
+
+- Registration and authentication workflows
+- Semester enrollment
+- Experience hour calculations
+- Overlapping submissions
+- Student and administrator permissions
+- Record corrections
+- Achievement milestones
+- Spreadsheet exports
+- Reminder eligibility
+- Email configuration
+
+Available validation commands:
 
 ```bash
 npm test
@@ -94,34 +305,68 @@ npm run build
 npm run email:check
 ```
 
-Tests cover domain validation, password rules, verification handling, semester links, hour calculations, overlapping experiences, authorization, corrections, achievements, exports and reminder logic. Automated tests do not replace testing real email delivery and account workflows in your own environment.
+## Business Value
 
-## Email delivery and scope
+The platform was designed to deliver value through:
 
-The code includes administrator email settings and a scheduled reminder/report worker, with Gmail SMTP and Resend sender options. **Automated email delivery is disabled by default** and requires separate sender, server-secret and scheduler setup. Immediate submission-triggered reports are not implemented. Do not describe reminders as active merely because the settings page is available.
+| Area | Intended Benefit |
+|---|---|
+| Student Experience | Simplified logging and progress tracking |
+| Administrative Efficiency | Reduced repetitive follow-ups |
+| Reporting | Automated spreadsheet generation |
+| Data Quality | Consistent and validated experience records |
+| Academic Continuity | Historical semester preservation |
+| Engagement | Visual achievement milestones |
+| Operational Automation | Scheduled, conditional reminders |
 
-The current application serves a single school cohort. It is not a multi-institution SaaS platform. Connecting a GitHub repository or cloning the code does not copy or expose the production database.
+Post-launch adoption, time savings, and student engagement remain areas for future measurement.
 
-## Repository map
+## Local Development
 
-```text
-app/          Pages, API routes and styles
-src/          Workspaces, shared components and application logic
-supabase/     Base schema, ordered migrations and scheduling SQL
-scripts/      Configuration checks
-tests/        Application and isolated database tests
-public/       Interface artwork and static assets
-docs/         Technical notes and project background
+Requirements:
+
+- Node.js 20.9 or newer
+- npm
+
+```bash
+git clone https://github.com/mehek1708/capstone-tracker.git
+cd capstone-tracker
+npm ci
+cp .env.example .env.local
+npm run dev
 ```
 
-Illustrated administrator and student PDF guides are maintained separately and are excluded from this repository along with source screenshots, exports and temporary files. Some technical notes preserve earlier implementation stages; review the source and current configuration when deploying.
+Open:
 
-## Publishing and configuration
+http://127.0.0.1:3000
 
-Use `.env.example` as the configuration reference. Never commit `.env.local`, service-role keys, email-provider keys, access tokens, database dumps or student records. The included ignore rules exclude local secrets, deployment metadata, screenshots and generated guides/exports from new Git tracking. Review the staged files before your first push.
+Live authentication, database access, and email automation require additional configuration.
 
-No open-source license has been selected. Publishing the repository does not automatically grant reuse rights. Choose and add a license if you intend to permit reuse; institutional branding and third-party assets should be reviewed separately.
+Refer to the [Technical Guide](TECHNICAL_GUIDE.md) for detailed instructions.
 
----
+## Future Considerations
 
-Created by **Mahek Patel** · Designed around the everyday needs of students and education administrators.
+- Monitor student adoption and submission consistency.
+- Measure administrative time savings.
+- Evaluate reminder effectiveness.
+- Collect student and administrator feedback.
+- Improve reporting and analytical capabilities.
+- Assess infrastructure performance as usage grows.
+
+## Project Scope
+
+Capstone was designed for the School of Education at Northwest University.
+
+The platform supports institutional field experience tracking and is not currently positioned as a multi-institution commercial SaaS product.
+
+## Author
+
+**Mahek Patel**
+
+M.S. Information Technology Management — Northwest University
+
+Focus Areas: Technical Program Management, Solutions Architecture, Product Management and Technical Delivery.
+
+[Portfolio](https://mehekp.com/) |
+[LinkedIn](https://www.linkedin.com/in/mehek-p/) |
+[GitHub](https://github.com/mehek1708)
